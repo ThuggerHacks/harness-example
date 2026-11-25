@@ -1,0 +1,36 @@
+﻿{
+    "datasetVersion":  1,
+    "question":  {
+                     "id":  "dens-001",
+                     "topic":  "Density",
+                     "syllabusRef":  "1.4",
+                     "tier":  "Core",
+                     "ao":  "AO2",
+                     "totalMarks":  7,
+                     "markedMarks":  3,
+                     "stem":  "Fig. 1 shows a measuring cylinder containing water. Fig. 2 shows the same measuring cylinder after a stone has been lowered into it.\n[Fig. 1, Fig. 2: diagram not included]",
+                     "lines":  [
+                                   {
+                                       "label":  "a",
+                                       "text":  "Calculate the volume of the stone. [2]",
+                                       "marks":  2,
+                                       "answerLineUnit":  null,
+                                       "marked":  false
+                                   },
+                                   {
+                                       "label":  "b",
+                                       "text":  "Another stone has a mass of 98.4 g. The volume of this stone is 41.0 cmÂ³. Calculate the density of the stone.\ndensity = ______ g/cmÂ³ [3]",
+                                       "marks":  3,
+                                       "answerLineUnit":  "g/cmÂ³",
+                                       "marked":  true
+                                   },
+                                   {
+                                       "label":  "c",
+                                       "text":  "The stone with a mass of 98.4 g has a weight of 0.984 N. Explain the difference between mass and weight. [2]",
+                                       "marks":  2,
+                                       "answerLineUnit":  null,
+                                       "marked":  false
+                                   }
+                               ]
+                 }
+}

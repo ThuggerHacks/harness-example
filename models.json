@@ -1,0 +1,67 @@
+﻿{
+    "data":  [
+                 {
+                     "id":  "Qwen3.8-Flash-Next",
+                     "object":  "model",
+                     "created":  1677610602,
+                     "owned_by":  "openai"
+                 },
+                 {
+                     "id":  "qwen3.8-27b",
+                     "object":  "model",
+                     "created":  1677610602,
+                     "owned_by":  "openai",
+                     "max_input_tokens":  128000,
+                     "max_output_tokens":  128000
+                 },
+                 {
+                     "id":  "GLM-5.3-Flash-EXL3",
+                     "object":  "model",
+                     "created":  1677610602,
+                     "owned_by":  "openai"
+                 },
+                 {
+                     "id":  "Qwen3.8-Flash-Next-Second",
+                     "object":  "model",
+                     "created":  1677610602,
+                     "owned_by":  "openai"
+                 },
+                 {
+                     "id":  "Qwen3.8-Flash-Next-First",
+                     "object":  "model",
+                     "created":  1677610602,
+                     "owned_by":  "openai"
+                 },
+                 {
+                     "id":  "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+                     "object":  "model",
+                     "created":  1677610602,
+                     "owned_by":  "openai"
+                 },
+                 {
+                     "id":  "zai-org/GLM-5.3",
+                     "object":  "model",
+                     "created":  1677610602,
+                     "owned_by":  "openai"
+                 },
+                 {
+                     "id":  "moonshotai/Kimi-K3",
+                     "object":  "model",
+                     "created":  1677610602,
+                     "owned_by":  "openai"
+                 },
+                 {
+                     "id":  "zai-org/GLM-5.3-Flash",
+                     "object":  "model",
+                     "created":  1677610602,
+                     "owned_by":  "openai"
+                 },
+                 {
+                     "id":  "nvidia/NVIDIA-Nemotron-3.5-Super-VL",
+                     "object":  "model",
+                     "created":  1677610602,
+                     "owned_by":  "openai"
+                 }
+             ],
+    "object":  "list"
+}

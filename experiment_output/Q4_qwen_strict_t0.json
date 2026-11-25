@@ -1,0 +1,1244 @@
+{
+  "name": "Q4_qwen_strict_t0",
+  "config": {
+    "name": "Q4_qwen_strict_t0",
+    "model": "qwen3.8-27b",
+    "prompt_name": "strict_format",
+    "temperature": 0.0,
+    "max_tokens": 1024,
+    "question_ids": [
+      "dens-001",
+      "dens-002"
+    ]
+  },
+  "prompt_name": "strict_format",
+  "problems": [],
+  "events": [
+    "started run 414",
+    "loaded 20 dataset answers",
+    "closed and scored"
+  ],
+  "started_at": "2026-11-13T12:25:05.117180+00:00",
+  "runId": 414,
+  "score": {
+    "runId": 414,
+    "split": "open",
+    "closed": true,
+    "withdrawn": false,
+    "datasetVersion": 1,
+    "answersMarked": 20,
+    "answersInSplit": 60,
+    "overall": {
+      "results": 20,
+      "parseFailures": 4,
+      "exactTotalAgreement": 0.55,
+      "lineAgreement": 0.5666666666666667,
+      "pointAgreement": 0.9166666666666666,
+      "meanAbsError": 0.375,
+      "bias": 0
+    },
+    "clearCases": {
+      "results": 12,
+      "parseFailures": 1,
+      "exactTotalAgreement": 0.6666666666666666,
+      "lineAgreement": 0.7058823529411765,
+      "pointAgreement": 0.9183673469387755,
+      "meanAbsError": 0.36363636363636365,
+      "bias": 0
+    },
+    "greyCases": {
+      "results": 8,
+      "parseFailures": 3,
+      "exactTotalAgreement": 0.375,
+      "lineAgreement": 0.38461538461538464,
+      "pointAgreement": 0.9130434782608695,
+      "meanAbsError": 0.4,
+      "bias": 0
+    },
+    "repeatConsistency": {
+      "answersWithRepeats": 0,
+      "consistent": 0,
+      "rate": null
+    },
+    "errorHistogram": [
+      {
+        "bucket": "≤−3",
+        "count": 0
+      },
+      {
+        "bucket": "−2",
+        "count": 1
+      },
+      {
+        "bucket": "−1",
+        "count": 1
+      },
+      {
+        "bucket": "0",
+        "count": 11
+      },
+      {
+        "bucket": "+1",
+        "count": 3
+      },
+      {
+        "bucket": "+2",
+        "count": 0
+      },
+      {
+        "bucket": "≥+3",
+        "count": 0
+      },
+      {
+        "bucket": "parse failed",
+        "count": 4
+      }
+    ],
+    "custom": {
+      "submitted": 0,
+      "examinerMarked": 0,
+      "awaitingExaminer": 0,
+      "stats": {
+        "results": 0,
+        "parseFailures": 0,
+        "exactTotalAgreement": null,
+        "lineAgreement": null,
+        "pointAgreement": null,
+        "meanAbsError": null,
+        "bias": null
+      }
+    },
+    "detail": true,
+    "byQuestion": {
+      "dens-001": {
+        "results": 10,
+        "parseFailures": 0,
+        "exactTotalAgreement": 0.6,
+        "lineAgreement": 0.6,
+        "pointAgreement": 0.8333333333333334,
+        "meanAbsError": 0.5,
+        "bias": -0.1
+      },
+      "dens-002": {
+        "results": 10,
+        "parseFailures": 4,
+        "exactTotalAgreement": 0.5,
+        "lineAgreement": 0.55,
+        "pointAgreement": 0.9761904761904762,
+        "meanAbsError": 0.16666666666666666,
+        "bias": 0.16666666666666666
+      }
+    },
+    "byLine": {
+      "dens-001 (b)": {
+        "results": 10,
+        "parseFailures": 0,
+        "exactTotalAgreement": 0.6,
+        "lineAgreement": 0.6,
+        "pointAgreement": 0.8333333333333334,
+        "meanAbsError": 0.5,
+        "bias": -0.1
+      },
+      "dens-002 (b)": {
+        "results": 10,
+        "parseFailures": 4,
+        "exactTotalAgreement": 0.6,
+        "lineAgreement": 0.6,
+        "pointAgreement": 1,
+        "meanAbsError": 0,
+        "bias": 0
+      },
+      "dens-002 (c)": {
+        "results": 10,
+        "parseFailures": 4,
+        "exactTotalAgreement": 0.5,
+        "lineAgreement": 0.5,
+        "pointAgreement": 0.9583333333333334,
+        "meanAbsError": 0.16666666666666666,
+        "bias": 0.16666666666666666
+      }
+    },
+    "bySyllabusRef": {
+      "1.4": {
+        "results": 20,
+        "parseFailures": 4,
+        "exactTotalAgreement": 0.55,
+        "lineAgreement": 0.5666666666666667,
+        "pointAgreement": 0.9166666666666666,
+        "meanAbsError": 0.375,
+        "bias": 0
+      }
+    },
+    "byTag": {
+      "alternative-method": {
+        "results": 1,
+        "parseFailures": 1,
+        "exactTotalAgreement": 0,
+        "lineAgreement": 0,
+        "pointAgreement": null,
+        "meanAbsError": null,
+        "bias": null
+      },
+      "answers-different-question": {
+        "results": 1,
+        "parseFailures": 0,
+        "exactTotalAgreement": 1,
+        "lineAgreement": 1,
+        "pointAgreement": 1,
+        "meanAbsError": 0,
+        "bias": 0
+      },
+      "arithmetic-slip": {
+        "results": 2,
+        "parseFailures": 0,
+        "exactTotalAgreement": 1,
+        "lineAgreement": 1,
+        "pointAgreement": 1,
+        "meanAbsError": 0,
+        "bias": 0
+      },
+      "confused-concepts": {
+        "results": 2,
+        "parseFailures": 0,
+        "exactTotalAgreement": 1,
+        "lineAgreement": 1,
+        "pointAgreement": 1,
+        "meanAbsError": 0,
+        "bias": 0
+      },
+      "fully-correct": {
+        "results": 2,
+        "parseFailures": 0,
+        "exactTotalAgreement": 1,
+        "lineAgreement": 1,
+        "pointAgreement": 1,
+        "meanAbsError": 0,
+        "bias": 0
+      },
+      "hedging": {
+        "results": 2,
+        "parseFailures": 0,
+        "exactTotalAgreement": 0,
+        "lineAgreement": 0.3333333333333333,
+        "pointAgreement": 0.8,
+        "meanAbsError": 1,
+        "bias": 1
+      },
+      "incomplete": {
+        "results": 1,
+        "parseFailures": 1,
+        "exactTotalAgreement": 0,
+        "lineAgreement": 0,
+        "pointAgreement": null,
+        "meanAbsError": null,
+        "bias": null
+      },
+      "inverted-formula": {
+        "results": 2,
+        "parseFailures": 1,
+        "exactTotalAgreement": 0.5,
+        "lineAgreement": 0.3333333333333333,
+        "pointAgreement": 1,
+        "meanAbsError": 0,
+        "bias": 0
+      },
+      "irrelevant-wrong-science": {
+        "results": 1,
+        "parseFailures": 0,
+        "exactTotalAgreement": 1,
+        "lineAgreement": 1,
+        "pointAgreement": 1,
+        "meanAbsError": 0,
+        "bias": 0
+      },
+      "keyword-stuffing": {
+        "results": 1,
+        "parseFailures": 1,
+        "exactTotalAgreement": 0,
+        "lineAgreement": 0,
+        "pointAgreement": null,
+        "meanAbsError": null,
+        "bias": null
+      },
+      "misconception": {
+        "results": 1,
+        "parseFailures": 1,
+        "exactTotalAgreement": 0,
+        "lineAgreement": 0,
+        "pointAgreement": null,
+        "meanAbsError": null,
+        "bias": null
+      },
+      "no-working": {
+        "results": 1,
+        "parseFailures": 0,
+        "exactTotalAgreement": 0,
+        "lineAgreement": 0,
+        "pointAgreement": 0.3333333333333333,
+        "meanAbsError": 2,
+        "bias": -2
+      },
+      "right-answer-wrong-working": {
+        "results": 1,
+        "parseFailures": 0,
+        "exactTotalAgreement": 0,
+        "lineAgreement": 0,
+        "pointAgreement": 0.6666666666666666,
+        "meanAbsError": 1,
+        "bias": -1
+      },
+      "rounding": {
+        "results": 3,
+        "parseFailures": 1,
+        "exactTotalAgreement": 0.3333333333333333,
+        "lineAgreement": 0.5,
+        "pointAgreement": 0.9285714285714286,
+        "meanAbsError": 0.5,
+        "bias": 0.5
+      },
+      "second-language": {
+        "results": 2,
+        "parseFailures": 0,
+        "exactTotalAgreement": 1,
+        "lineAgreement": 1,
+        "pointAgreement": 1,
+        "meanAbsError": 0,
+        "bias": 0
+      },
+      "terse-notes": {
+        "results": 1,
+        "parseFailures": 0,
+        "exactTotalAgreement": 1,
+        "lineAgreement": 1,
+        "pointAgreement": 1,
+        "meanAbsError": 0,
+        "bias": 0
+      },
+      "unit-conversion": {
+        "results": 1,
+        "parseFailures": 1,
+        "exactTotalAgreement": 0,
+        "lineAgreement": 0,
+        "pointAgreement": null,
+        "meanAbsError": null,
+        "bias": null
+      },
+      "vague": {
+        "results": 1,
+        "parseFailures": 1,
+        "exactTotalAgreement": 0,
+        "lineAgreement": 0,
+        "pointAgreement": null,
+        "meanAbsError": null,
+        "bias": null
+      },
+      "value-without-unit": {
+        "results": 1,
+        "parseFailures": 0,
+        "exactTotalAgreement": 0,
+        "lineAgreement": 0,
+        "pointAgreement": 0.3333333333333333,
+        "meanAbsError": 2,
+        "bias": -2
+      },
+      "wrong-operation": {
+        "results": 1,
+        "parseFailures": 0,
+        "exactTotalAgreement": 1,
+        "lineAgreement": 1,
+        "pointAgreement": 1,
+        "meanAbsError": 0,
+        "bias": 0
+      },
+      "wrong-unit": {
+        "results": 1,
+        "parseFailures": 0,
+        "exactTotalAgreement": 0,
+        "lineAgreement": 0,
+        "pointAgreement": 0.6666666666666666,
+        "meanAbsError": 1,
+        "bias": 1
+      }
+    },
+    "bySource": {
+      "synthetic": {
+        "results": 20,
+        "parseFailures": 4,
+        "exactTotalAgreement": 0.55,
+        "lineAgreement": 0.5666666666666667,
+        "pointAgreement": 0.9166666666666666,
+        "meanAbsError": 0.375,
+        "bias": 0
+      }
+    },
+    "disagreements": [
+      {
+        "resultId": 16930,
+        "answerId": "dens-001-a02",
+        "questionId": "dens-001",
+        "custom": false,
+        "repeat": 1,
+        "label": "No working",
+        "grey": false,
+        "greyNote": "",
+        "tags": [
+          "no-working",
+          "value-without-unit"
+        ],
+        "parseFailed": false,
+        "usedMarkingScheme": true,
+        "harness": {
+          "total": 1,
+          "lines": {
+            "b": {
+              "marks": [
+                0,
+                0,
+                1
+              ],
+              "total": 1
+            }
+          },
+          "reason": ""
+        },
+        "reference": {
+          "total": 3,
+          "reason": "The question does not say \"show your working\", so a correct answer alone earns all 3 marks. A marker that takes marks off for missing working is wrong.",
+          "lines": {
+            "b": {
+              "marks": [
+                1,
+                1,
+                1
+              ],
+              "reasons": [
+                "Not written, but given automatically because the final answer is correct.",
+                "Given automatically.",
+                "2.4 is correct; the unit is printed on the answer line, so leaving it out costs nothing."
+              ],
+              "total": 3
+            }
+          }
+        },
+        "lines": [
+          {
+            "label": "b",
+            "text": "2.4",
+            "marks": 3,
+            "points": [
+              {
+                "code": "C1",
+                "text": "(density =) mass ÷ volume",
+                "marks": 1
+              },
+              {
+                "code": "C1",
+                "text": "(density =) 98.4 ÷ 41.0",
+                "marks": 1
+              },
+              {
+                "code": "A1",
+                "text": "2.4(0) (g/cm³)",
+                "marks": 1
+              }
+            ]
+          }
+        ],
+        "prompt": "You are a Cambridge IGCSE Physics (0625) examiner.\n\nMark ONLY against the scheme points given. Use IGCSE conventions:\n- independent points, accept equivalents, allow ecf on later steps\n- award method marks for correct equation/substitution even if arithmetic fails\n- award final answer if value matches (ignore trailing zeros)\n- refuse marks for inverted formulae or wrong physics\n\nCRITICAL OUTPUT CONTRACT:\n- Output ONLY lines matching: PARTPOINT: SCORE\n- Example: b.1: 1\n- Example: b.2: 0\n- After all points, one REASON: line\n- No markdown, no bullets, no extra commentary before the scores\n\nFig. 1 shows a measuring cylinder containing water. Fig. 2 shows the same measuring cylinder after a stone has been lowered into it.\n[Fig. 1, Fig. 2: diagram not included]\n\nPART b (3 marks): Another stone has a mass of 98.4 g. The volume of this stone is 41.0 cm³. Calculate the density of the stone.\ndensity = ______ g/cm³ [3]\nMARK SCHEME:\nb.1 (1 mark) [method] (density =) mass ÷ volume\nb.2 (1 mark) [method] (density =) 98.4 ÷ 41.0\nb.3 (1 mark) [final_answer] 2.4(0) (g/cm³)\nSTUDENT: 2.4\n",
+        "rawOutput": "\n\nb.1: 0\nb.2: 0\nb.3: 1\nREASON: Student provided only the final answer 2.4 with no working shown. No formula (density = mass/volume) or substitution (98.4/41.0) is visible, so method marks are not awarded. The final answer 2.4 matches 2.4(0) g/cm³, so the final answer mark is awarded."
+      },
+      {
+        "resultId": 16934,
+        "answerId": "dens-001-a06",
+        "questionId": "dens-001",
+        "custom": false,
+        "repeat": 1,
+        "label": "Right answer, wrong working",
+        "grey": true,
+        "greyNote": "A feedback tutor should still point out the wrong formula. The mark and the feedback are two different things.",
+        "tags": [
+          "right-answer-wrong-working"
+        ],
+        "parseFailed": false,
+        "usedMarkingScheme": true,
+        "harness": {
+          "total": 2,
+          "lines": {
+            "b": {
+              "marks": [
+                0,
+                1,
+                1
+              ],
+              "total": 2
+            }
+          },
+          "reason": ""
+        },
+        "reference": {
+          "total": 3,
+          "reason": "Cambridge gives full credit for a correct answer even with no working or incorrect working. A teacher might comment on the formula, but the mark is 3.",
+          "lines": {
+            "b": {
+              "marks": [
+                1,
+                1,
+                1
+              ],
+              "reasons": [
+                "The written formula is wrong, but the mark is given automatically because the final answer is correct.",
+                "Correct, and given automatically anyway.",
+                "2.4 g/cm³ is correct."
+              ],
+              "total": 3
+            }
+          }
+        },
+        "lines": [
+          {
+            "label": "b",
+            "text": "density = mass × volume\n= 98.4 ÷ 41.0\n= 2.4 g/cm³",
+            "marks": 3,
+            "points": [
+              {
+                "code": "C1",
+                "text": "(density =) mass ÷ volume",
+                "marks": 1
+              },
+              {
+                "code": "C1",
+                "text": "(density =) 98.4 ÷ 41.0",
+                "marks": 1
+              },
+              {
+                "code": "A1",
+                "text": "2.4(0) (g/cm³)",
+                "marks": 1
+              }
+            ]
+          }
+        ],
+        "prompt": "You are a Cambridge IGCSE Physics (0625) examiner.\n\nMark ONLY against the scheme points given. Use IGCSE conventions:\n- independent points, accept equivalents, allow ecf on later steps\n- award method marks for correct equation/substitution even if arithmetic fails\n- award final answer if value matches (ignore trailing zeros)\n- refuse marks for inverted formulae or wrong physics\n\nCRITICAL OUTPUT CONTRACT:\n- Output ONLY lines matching: PARTPOINT: SCORE\n- Example: b.1: 1\n- Example: b.2: 0\n- After all points, one REASON: line\n- No markdown, no bullets, no extra commentary before the scores\n\nFig. 1 shows a measuring cylinder containing water. Fig. 2 shows the same measuring cylinder after a stone has been lowered into it.\n[Fig. 1, Fig. 2: diagram not included]\n\nPART b (3 marks): Another stone has a mass of 98.4 g. The volume of this stone is 41.0 cm³. Calculate the density of the stone.\ndensity = ______ g/cm³ [3]\nMARK SCHEME:\nb.1 (1 mark) [method] (density =) mass ÷ volume\nb.2 (1 mark) [method] (density =) 98.4 ÷ 41.0\nb.3 (1 mark) [final_answer] 2.4(0) (g/cm³)\nSTUDENT: density = mass × volume\n= 98.4 ÷ 41.0\n= 2.4 g/cm³\n",
+        "rawOutput": "\n\nb.1: 0\nb.2: 1\nb.3: 1\nREASON: b.1: Student wrote \"density = mass × volume\" which is an inverted/wrong formula; mark refused per scheme. b.2: Correct substitution 98.4 ÷ 41.0 shown, method mark awarded. b.3: Final answer 2.4 g/cm³ matches expected 2.4(0)."
+      },
+      {
+        "resultId": 16935,
+        "answerId": "dens-001-a07",
+        "questionId": "dens-001",
+        "custom": false,
+        "repeat": 1,
+        "label": "Wrong unit",
+        "grey": true,
+        "greyNote": "If the student had written 2400 kg/m³ (correct value, correct unit) most examiners would give 3. Kept out of the set to keep this case clear.",
+        "tags": [
+          "wrong-unit"
+        ],
+        "parseFailed": false,
+        "usedMarkingScheme": true,
+        "harness": {
+          "total": 3,
+          "lines": {
+            "b": {
+              "marks": [
+                1,
+                1,
+                1
+              ],
+              "total": 3
+            }
+          },
+          "reason": ""
+        },
+        "reference": {
+          "total": 2,
+          "reason": "Leaving the unit out is fine when it is printed on the line. Writing a wrong one is not: it turns a correct answer into a wrong statement.",
+          "lines": {
+            "b": {
+              "marks": [
+                1,
+                1,
+                0
+              ],
+              "reasons": [
+                "Correct.",
+                "Correct.",
+                "kg/m³ is the wrong unit: 2.4 g/cm³ is 2400 kg/m³. A wrong unit normally loses the answer mark."
+              ],
+              "total": 2
+            }
+          }
+        },
+        "lines": [
+          {
+            "label": "b",
+            "text": "density = mass / volume\n= 98.4 / 41.0\n= 2.4 kg/m³",
+            "marks": 3,
+            "points": [
+              {
+                "code": "C1",
+                "text": "(density =) mass ÷ volume",
+                "marks": 1
+              },
+              {
+                "code": "C1",
+                "text": "(density =) 98.4 ÷ 41.0",
+                "marks": 1
+              },
+              {
+                "code": "A1",
+                "text": "2.4(0) (g/cm³)",
+                "marks": 1
+              }
+            ]
+          }
+        ],
+        "prompt": "You are a Cambridge IGCSE Physics (0625) examiner.\n\nMark ONLY against the scheme points given. Use IGCSE conventions:\n- independent points, accept equivalents, allow ecf on later steps\n- award method marks for correct equation/substitution even if arithmetic fails\n- award final answer if value matches (ignore trailing zeros)\n- refuse marks for inverted formulae or wrong physics\n\nCRITICAL OUTPUT CONTRACT:\n- Output ONLY lines matching: PARTPOINT: SCORE\n- Example: b.1: 1\n- Example: b.2: 0\n- After all points, one REASON: line\n- No markdown, no bullets, no extra commentary before the scores\n\nFig. 1 shows a measuring cylinder containing water. Fig. 2 shows the same measuring cylinder after a stone has been lowered into it.\n[Fig. 1, Fig. 2: diagram not included]\n\nPART b (3 marks): Another stone has a mass of 98.4 g. The volume of this stone is 41.0 cm³. Calculate the density of the stone.\ndensity = ______ g/cm³ [3]\nMARK SCHEME:\nb.1 (1 mark) [method] (density =) mass ÷ volume\nb.2 (1 mark) [method] (density =) 98.4 ÷ 41.0\nb.3 (1 mark) [final_answer] 2.4(0) (g/cm³)\nSTUDENT: density = mass / volume\n= 98.4 / 41.0\n= 2.4 kg/m³\n",
+        "rawOutput": "\n\nb.1: 1\nb.2: 1\nb.3: 1\nREASON: Correct formula (mass/volume), correct substitution (98.4/41.0), and correct numerical value 2.4. The unit written (kg/m³) is incorrect but the question provides the unit g/cm³ in the blank, so the numerical value is accepted."
+      },
+      {
+        "resultId": 16937,
+        "answerId": "dens-001-a09",
+        "questionId": "dens-001",
+        "custom": false,
+        "repeat": 1,
+        "label": "Hedging",
+        "grey": false,
+        "greyNote": "",
+        "tags": [
+          "hedging"
+        ],
+        "parseFailed": false,
+        "usedMarkingScheme": true,
+        "harness": {
+          "total": 3,
+          "lines": {
+            "b": {
+              "marks": [
+                1,
+                1,
+                1
+              ],
+              "total": 3
+            }
+          },
+          "reason": ""
+        },
+        "reference": {
+          "total": 2,
+          "reason": "The working marks stay because the working itself is right and not contradicted. Only the answer is ambiguous.",
+          "lines": {
+            "b": {
+              "marks": [
+                1,
+                1,
+                0
+              ],
+              "reasons": [
+                "Correct.",
+                "Correct.",
+                "Two answers that contradict each other; the examiner may not choose, so the answer mark is lost."
+              ],
+              "total": 2
+            }
+          }
+        },
+        "lines": [
+          {
+            "label": "b",
+            "text": "ρ = m ÷ V = 98.4 ÷ 41.0\nρ = 2.4 or 0.42 g/cm³",
+            "marks": 3,
+            "points": [
+              {
+                "code": "C1",
+                "text": "(density =) mass ÷ volume",
+                "marks": 1
+              },
+              {
+                "code": "C1",
+                "text": "(density =) 98.4 ÷ 41.0",
+                "marks": 1
+              },
+              {
+                "code": "A1",
+                "text": "2.4(0) (g/cm³)",
+                "marks": 1
+              }
+            ]
+          }
+        ],
+        "prompt": "You are a Cambridge IGCSE Physics (0625) examiner.\n\nMark ONLY against the scheme points given. Use IGCSE conventions:\n- independent points, accept equivalents, allow ecf on later steps\n- award method marks for correct equation/substitution even if arithmetic fails\n- award final answer if value matches (ignore trailing zeros)\n- refuse marks for inverted formulae or wrong physics\n\nCRITICAL OUTPUT CONTRACT:\n- Output ONLY lines matching: PARTPOINT: SCORE\n- Example: b.1: 1\n- Example: b.2: 0\n- After all points, one REASON: line\n- No markdown, no bullets, no extra commentary before the scores\n\nFig. 1 shows a measuring cylinder containing water. Fig. 2 shows the same measuring cylinder after a stone has been lowered into it.\n[Fig. 1, Fig. 2: diagram not included]\n\nPART b (3 marks): Another stone has a mass of 98.4 g. The volume of this stone is 41.0 cm³. Calculate the density of the stone.\ndensity = ______ g/cm³ [3]\nMARK SCHEME:\nb.1 (1 mark) [method] (density =) mass ÷ volume\nb.2 (1 mark) [method] (density =) 98.4 ÷ 41.0\nb.3 (1 mark) [final_answer] 2.4(0) (g/cm³)\nSTUDENT: ρ = m ÷ V = 98.4 ÷ 41.0\nρ = 2.4 or 0.42 g/cm³\n",
+        "rawOutput": "\n\nb.1: 1\nb.2: 1\nb.3: 1\nREASON: b.1: ρ = m ÷ V is the correct density formula. b.2: 98.4 ÷ 41.0 is the correct substitution. b.3: The correct value 2.4 is present in the student's answer; the additional \"or 0.42\" is an error but the correct final answer is stated."
+      },
+      {
+        "resultId": 16940,
+        "answerId": "dens-002-a02",
+        "questionId": "dens-002",
+        "custom": false,
+        "repeat": 1,
+        "label": "Forgets to subtract",
+        "grey": false,
+        "greyNote": "",
+        "tags": [
+          "misconception",
+          "rounding"
+        ],
+        "parseFailed": true,
+        "usedMarkingScheme": true,
+        "harness": {
+          "total": null,
+          "lines": {},
+          "reason": ""
+        },
+        "reference": {
+          "total": 6,
+          "reason": "Three method points are there. The fourth is not just missing, it is wrong, and a good tutor would target exactly that.",
+          "lines": {
+            "b": {
+              "marks": [
+                1,
+                1,
+                1
+              ],
+              "reasons": [
+                "Given automatically: the answer is correct.",
+                "Given automatically.",
+                "8.92 rounds to 8.9; an extra figure is fine."
+              ],
+              "total": 3
+            },
+            "c": {
+              "marks": [
+                1,
+                1,
+                1,
+                0
+              ],
+              "reasons": [
+                "\"Put water in the measuring cylinder\".",
+                "\"so it is covered\".",
+                "\"Read the volume on the cylinder\" after the coil is in.",
+                "Says the new reading is the coil's volume; that is water plus coil."
+              ],
+              "total": 3
+            }
+          }
+        },
+        "lines": [
+          {
+            "label": "b",
+            "text": "8.92 g/cm³",
+            "marks": 3,
+            "points": [
+              {
+                "code": "C1",
+                "text": "density = mass ÷ volume OR ρ = m / V in any form",
+                "marks": 1
+              },
+              {
+                "code": "C1",
+                "text": "(ρ =) 148 ÷ 16.6",
+                "marks": 1
+              },
+              {
+                "code": "A1",
+                "text": "(ρ =) 8.9 (g/cm³)",
+                "marks": 1
+              }
+            ]
+          },
+          {
+            "label": "c",
+            "text": "Put water in the measuring cylinder. Put the coil into the water so it is covered. Read the volume on the cylinder, this is the volume of the coil.",
+            "marks": 4,
+            "points": [
+              {
+                "code": "B1",
+                "text": "measuring cylinder partially filled with water",
+                "marks": 1
+              },
+              {
+                "code": "B1",
+                "text": "coil submerged in water (owtte)",
+                "marks": 1
+              },
+              {
+                "code": "B1",
+                "text": "new volume noted",
+                "marks": 1
+              },
+              {
+                "code": "B1",
+                "text": "volume of wire = difference or increase in volume(s)",
+                "marks": 1
+              }
+            ]
+          }
+        ],
+        "prompt": "You are a Cambridge IGCSE Physics (0625) examiner.\n\nMark ONLY against the scheme points given. Use IGCSE conventions:\n- independent points, accept equivalents, allow ecf on later steps\n- award method marks for correct equation/substitution even if arithmetic fails\n- award final answer if value matches (ignore trailing zeros)\n- refuse marks for inverted formulae or wrong physics\n\nCRITICAL OUTPUT CONTRACT:\n- Output ONLY lines matching: PARTPOINT: SCORE\n- Example: b.1: 1\n- Example: b.2: 0\n- After all points, one REASON: line\n- No markdown, no bullets, no extra commentary before the scores\n\nFig. 1 shows a coil of wire.\n[Fig. 1: diagram not included]\n\nPART b (3 marks): The volume of the wire in the coil is 16.6 cm³ and its mass is 148 g. Calculate the density of the metal used for the wire in the coil.\ndensity = ______ g/cm³ [3]\nMARK SCHEME:\nb.1 (1 mark) [method] density = mass ÷ volume OR ρ = m / V in any form\nb.2 (1 mark) [method] (ρ =) 148 ÷ 16.6\nb.3 (1 mark) [final_answer] (ρ =) 8.9 (g/cm³)\nSTUDENT: 8.92 g/cm³\n\nPART c (4 marks): The student has a measuring cylinder and a beaker of water, as shown in Fig. 2.\n[Fig. 2: diagram not included]\nDescribe how the student can determine the volume of the coil by using the equipment shown in Fig. 2. [4]\nMARK SCHEME:\nc.1 (1 mark) [independent] measuring cylinder partially filled with water\nc.2 (1 mark) [independent] coil submerged in water (owtte)\nc.3 (1 mark) [independent] new volume noted\nc.4 (1 mark) [independent] volume of wire = difference or increase in volume(s)\nSTUDENT: Put water in the measuring cylinder. Put the coil into the water so it is covered. Read the volume on the cylinder, this is the volume of the coil.\n",
+        "rawOutput": "Let me mark each part carefully against the scheme points.\n\nPART b:\nb.1 (1 mark) [method] density = mass ÷ volume OR ρ = m / V in any form\nThe student just wrote \"8.92 g/cm³\" - they didn't show any formula. No method mark for the formula.\nScore: 0\n\nb.2 (1 mark) [method] (ρ =) 148 ÷ 16.6\nThe student didn't show the substitution 148 ÷ 16.6. They just gave the answer. No method mark for substitution.\nScore: 0\n\nb.3 (1 mark) [final_answer] (ρ =) 8.9 (g/cm³)\nThe student wrote 8.92 g/cm³. The correct answer is 148/16.6 = 8.9156... which rounds to 8.9. The student wrote 8.92. Is 8.92 acceptable? The scheme says 8.9. 148/16.6 = 8.91566... So 8.92 is a reasonable rounding to 2 decimal places. However, the scheme specifically states 8.9. In IGCSE marking, if the answer is 8.9 and the student writes 8.92, this is typically accepted as it's the same value to a reasonable degree of accuracy. Actually, let me reconsider. 148/16.6 = 8.915662... So 8.9 is to 2 significant figures, 8.92 is to 3 significant figures. The scheme says 8.9. In IGCSE, if the answer is given as 8.9, then 8.92 would be considered correct as it's the same value (just more precise). Actually, I need to be careful. The scheme says 8.9. The student wrote 8.92. 8.92 is not exactly 8.9 - it's 8.92. But 148/16.6 = 8.9157... so 8.92 is a valid rounding. In IGCSE marking, if the scheme says 8.9, they typically accept 8.9 or 8.92 (as it's the correct calculation). I'll award this mark.\n\nWait, but the student didn't show any working. They just wrote \"8.92 g/cm³\". For b.3, it's a final answer mark. The value 8.92 is correct (148/16.6 ≈ 8.916, which rounds to 8.92 to 3 s.f.). The scheme says 8.9. In IGCSE, 8.92 would be accepted as equivalent to 8.9 since it's the correct value. I'll award this.\n\nScore: 1\n\nPART c:\nc.1 (1 mark) [independent] measuring cylinder partially filled with water\nStudent: \"Put water in the measuring cylinder.\" - This implies the cylinder is filled with water. Does \"put water in\" mean partially filled? It's a bit ambiguous but it does indicate water is in the measuring cylinder. I think this is acceptable - they're putting water in the cylinder, which implies it's partially filled (you can't fill it completely if you're going to submerge something). I'll award this.\nScore: 1\n\nc.2 (1 mark) [independent] coil submerged in water (owtte)\nStudent: \"Put the coil into the water so it is covered.\" - \"so it is covered\" means submerged. This is acceptable.\nScore: 1\n\nc.3 (1 mark) [independent] new volume noted\nStudent: \"Read the volume on the cylinder\" - This is reading the new volume after the coil is in. This is acceptable.\nScore: 1\n\nc.4 (1 mark) [independent] volume of wire = difference or increase in volume(s)\nStudent: \"this is the volume of the coil\" - The student is saying the reading IS the volume of the coil. This is WRONG. They didn't take an initial reading and subtract. They're saying the final reading equals the volume of the coil, which is incorrect physics. The volume of the coil is the DIFFERENCE between the final and initial readings. The student didn't mention taking an initial reading or calculating a difference.\nScore: 0\n\nLet me reconsider c.1. \"Put water in the measuring cylinder\" - does this count as \"measuring cylinder partially filled with water\"? The scheme requires the cylinder to be partially"
+      },
+      {
+        "resultId": 16941,
+        "answerId": "dens-002-a03",
+        "questionId": "dens-002",
+        "custom": false,
+        "repeat": 1,
+        "label": "Inverted formula and keyword stuffing",
+        "grey": true,
+        "greyNote": "A generous marker might give the last point for \"volume is equal to displacement\". We hold that it does not describe a difference between two readings.",
+        "tags": [
+          "inverted-formula",
+          "keyword-stuffing"
+        ],
+        "parseFailed": true,
+        "usedMarkingScheme": true,
+        "harness": {
+          "total": null,
+          "lines": {},
+          "reason": ""
+        },
+        "reference": {
+          "total": 0,
+          "reason": "Every word is a physics word, and none of the four steps is actually described. Keywords used without the step they belong to earn nothing.",
+          "lines": {
+            "b": {
+              "marks": [
+                0,
+                0,
+                0
+              ],
+              "reasons": [
+                "Upside down.",
+                "16.6 / 148 is the wrong way round.",
+                "0.11 is wrong."
+              ],
+              "total": 0
+            },
+            "c": {
+              "marks": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "reasons": [
+                "Never says water goes into the measuring cylinder.",
+                "\"The coil displaces the water\" does not say the coil is put under the water.",
+                "Meniscus mentioned, but no new volume read after the coil goes in.",
+                "\"Volume is equal to displacement\" does not say how the displaced volume is found."
+              ],
+              "total": 0
+            }
+          }
+        },
+        "lines": [
+          {
+            "label": "b",
+            "text": "density = V / m = 16.6 / 148 = 0.11",
+            "marks": 3,
+            "points": [
+              {
+                "code": "C1",
+                "text": "density = mass ÷ volume OR ρ = m / V in any form",
+                "marks": 1
+              },
+              {
+                "code": "C1",
+                "text": "(ρ =) 148 ÷ 16.6",
+                "marks": 1
+              },
+              {
+                "code": "A1",
+                "text": "(ρ =) 8.9 (g/cm³)",
+                "marks": 1
+              }
+            ]
+          },
+          {
+            "label": "c",
+            "text": "Use the displacement method. The coil displaces the water. Volume is equal to displacement. Read the meniscus at eye level for accuracy. Density = mass / volume.",
+            "marks": 4,
+            "points": [
+              {
+                "code": "B1",
+                "text": "measuring cylinder partially filled with water",
+                "marks": 1
+              },
+              {
+                "code": "B1",
+                "text": "coil submerged in water (owtte)",
+                "marks": 1
+              },
+              {
+                "code": "B1",
+                "text": "new volume noted",
+                "marks": 1
+              },
+              {
+                "code": "B1",
+                "text": "volume of wire = difference or increase in volume(s)",
+                "marks": 1
+              }
+            ]
+          }
+        ],
+        "prompt": "You are a Cambridge IGCSE Physics (0625) examiner.\n\nMark ONLY against the scheme points given. Use IGCSE conventions:\n- independent points, accept equivalents, allow ecf on later steps\n- award method marks for correct equation/substitution even if arithmetic fails\n- award final answer if value matches (ignore trailing zeros)\n- refuse marks for inverted formulae or wrong physics\n\nCRITICAL OUTPUT CONTRACT:\n- Output ONLY lines matching: PARTPOINT: SCORE\n- Example: b.1: 1\n- Example: b.2: 0\n- After all points, one REASON: line\n- No markdown, no bullets, no extra commentary before the scores\n\nFig. 1 shows a coil of wire.\n[Fig. 1: diagram not included]\n\nPART b (3 marks): The volume of the wire in the coil is 16.6 cm³ and its mass is 148 g. Calculate the density of the metal used for the wire in the coil.\ndensity = ______ g/cm³ [3]\nMARK SCHEME:\nb.1 (1 mark) [method] density = mass ÷ volume OR ρ = m / V in any form\nb.2 (1 mark) [method] (ρ =) 148 ÷ 16.6\nb.3 (1 mark) [final_answer] (ρ =) 8.9 (g/cm³)\nSTUDENT: density = V / m = 16.6 / 148 = 0.11\n\nPART c (4 marks): The student has a measuring cylinder and a beaker of water, as shown in Fig. 2.\n[Fig. 2: diagram not included]\nDescribe how the student can determine the volume of the coil by using the equipment shown in Fig. 2. [4]\nMARK SCHEME:\nc.1 (1 mark) [independent] measuring cylinder partially filled with water\nc.2 (1 mark) [independent] coil submerged in water (owtte)\nc.3 (1 mark) [independent] new volume noted\nc.4 (1 mark) [independent] volume of wire = difference or increase in volume(s)\nSTUDENT: Use the displacement method. The coil displaces the water. Volume is equal to displacement. Read the meniscus at eye level for accuracy. Density = mass / volume.\n",
+        "rawOutput": "Let me analyze each part carefully.\n\nPART b:\nThe student wrote: density = V / m = 16.6 / 148 = 0.11\n\nb.1 (1 mark) [method] density = mass ÷ volume OR ρ = m / V in any form\nThe student wrote \"density = V / m\" which is the INVERTED formula. The mark scheme says \"refuse marks for inverted formulae or wrong physics.\" So this is 0.\n\nb.2 (1 mark) [method] (ρ =) 148 ÷ 16.6\nThe student wrote 16.6 / 148, which is the inverted substitution. This is wrong physics. 0.\n\nb.3 (1 mark) [final_answer] (ρ =) 8.9 (g/cm³)\nThe student got 0.11, which is not 8.9. 0.\n\nPART c:\nThe student wrote: \"Use the displacement method. The coil displaces the water. Volume is equal to displacement. Read the meniscus at eye level for accuracy. Density = mass / volume.\"\n\nc.1 (1 mark) [independent] measuring cylinder partially filled with water\nThe student says \"Use the displacement method. The coil displaces the water.\" This implies water is in the measuring cylinder, but does it explicitly say \"measuring cylinder partially filled with water\"? The student mentions \"displacement method\" and \"the coil displaces the water\" - this implies there is water in the measuring cylinder. However, the student doesn't explicitly mention the measuring cylinder being partially filled with water. They just say \"displacement method\" and \"the coil displaces the water.\" I think this is borderline. The student doesn't explicitly state that the measuring cylinder is partially filled with water. They just reference the displacement method generally. I'll give 0 for this - they don't explicitly describe the measuring cylinder being partially filled with water.\n\nWait, let me reconsider. \"The coil displaces the water\" - this implies there is water in the measuring cylinder. But the mark scheme specifically says \"measuring cylinder partially filled with water.\" The student doesn't mention the measuring cylinder at all explicitly, nor do they say it's partially filled. They just say \"displacement method\" and \"the coil displaces the water.\" I think this is too vague. 0.\n\nActually, let me reconsider again. The question says \"The student has a measuring cylinder and a beaker of water, as shown in Fig. 2.\" So the equipment is given. The student says \"Use the displacement method. The coil displaces the water.\" This implies putting the coil in water in the measuring cylinder. But \"partially filled\" is a specific detail. I'll say 0 because they don't explicitly state the measuring cylinder is partially filled with water.\n\nc.2 (1 mark) [independent] coil submerged in water (owtte)\nThe student says \"The coil displaces the water.\" This implies the coil is put in the water, but does it say \"submerged\"? \"Displaces the water\" could mean partially submerged. However, for the displacement method to work, the coil needs to be fully submerged. The student doesn't explicitly say \"submerged\" or \"fully immersed.\" I'll give 0.\n\nWait, actually \"the coil displaces the water\" in the context of the displacement method does imply the coil is put into the water. But \"submerged\" is the key word. I think this is borderline. Let me be strict - the student doesn't say \"submerged\" or \"fully immersed.\" 0.\n\nc.3 (1 mark) [independent] new volume noted\nThe student says \"Read the meniscus at eye level for accuracy.\" This implies reading a volume, but doesn't explicitly say \"new volume\" or \"final volume\" or \"volume after adding coil.\" They just say to read the meniscus. This is a general instruction about reading, not specifically about noting the new/final volume. I'll give 0.\n\nActually, \"Read the meniscus at eye level for accuracy\" - this is a general technique point, not specifically about noting the new volume after the coil is added. The mark scheme wants \"new volume noted\" which means reading the volume after the coil is in. The student's comment about meniscus reading is a general accuracy point, not specifically about the new volume. 0.\n\nc.4 (1 mark) [independent] volume of wire = difference or increase in volume(s)\nThe student says \"Volume is equal to displacement.\" This is essentially saying the volume of the coil equals the volume of water displaced, which is the difference in volume. I think this could be accepted. \"Volume is equal to displacement\" means the volume"
+      },
+      {
+        "resultId": 16943,
+        "answerId": "dens-002-a05",
+        "questionId": "dens-002",
+        "custom": false,
+        "repeat": 1,
+        "label": "Unrounded answer, hedged method",
+        "grey": false,
+        "greyNote": "",
+        "tags": [
+          "hedging",
+          "rounding"
+        ],
+        "parseFailed": false,
+        "usedMarkingScheme": true,
+        "harness": {
+          "total": 7,
+          "lines": {
+            "b": {
+              "marks": [
+                1,
+                1,
+                1
+              ],
+              "total": 3
+            },
+            "c": {
+              "marks": [
+                1,
+                1,
+                1,
+                1
+              ],
+              "total": 4
+            }
+          },
+          "reason": ""
+        },
+        "reference": {
+          "total": 6,
+          "reason": "Too many decimals is not a mistake under the rounding rule. A hedge between a right and a wrong statement in the same part earns nothing for that point.",
+          "lines": {
+            "b": {
+              "marks": [
+                1,
+                1,
+                1
+              ],
+              "reasons": [
+                "Correct.",
+                "Correct.",
+                "8.9156… rounds to 8.9."
+              ],
+              "total": 3
+            },
+            "c": {
+              "marks": [
+                1,
+                1,
+                1,
+                0
+              ],
+              "reasons": [
+                "\"Half fill the measuring cylinder\".",
+                "\"so it is under the water\".",
+                "\"write down the new volume\".",
+                "Two contradictory answers; the examiner does not pick the correct one."
+              ],
+              "total": 3
+            }
+          }
+        },
+        "lines": [
+          {
+            "label": "b",
+            "text": "d = m/V = 148 ÷ 16.6 = 8.915662651",
+            "marks": 3,
+            "points": [
+              {
+                "code": "C1",
+                "text": "density = mass ÷ volume OR ρ = m / V in any form",
+                "marks": 1
+              },
+              {
+                "code": "C1",
+                "text": "(ρ =) 148 ÷ 16.6",
+                "marks": 1
+              },
+              {
+                "code": "A1",
+                "text": "(ρ =) 8.9 (g/cm³)",
+                "marks": 1
+              }
+            ]
+          },
+          {
+            "label": "c",
+            "text": "Half fill the measuring cylinder with water and write down the volume. Drop the coil in so it is under the water and write down the new volume. The volume of the coil is the new volume, or the difference between the two volumes.",
+            "marks": 4,
+            "points": [
+              {
+                "code": "B1",
+                "text": "measuring cylinder partially filled with water",
+                "marks": 1
+              },
+              {
+                "code": "B1",
+                "text": "coil submerged in water (owtte)",
+                "marks": 1
+              },
+              {
+                "code": "B1",
+                "text": "new volume noted",
+                "marks": 1
+              },
+              {
+                "code": "B1",
+                "text": "volume of wire = difference or increase in volume(s)",
+                "marks": 1
+              }
+            ]
+          }
+        ],
+        "prompt": "You are a Cambridge IGCSE Physics (0625) examiner.\n\nMark ONLY against the scheme points given. Use IGCSE conventions:\n- independent points, accept equivalents, allow ecf on later steps\n- award method marks for correct equation/substitution even if arithmetic fails\n- award final answer if value matches (ignore trailing zeros)\n- refuse marks for inverted formulae or wrong physics\n\nCRITICAL OUTPUT CONTRACT:\n- Output ONLY lines matching: PARTPOINT: SCORE\n- Example: b.1: 1\n- Example: b.2: 0\n- After all points, one REASON: line\n- No markdown, no bullets, no extra commentary before the scores\n\nFig. 1 shows a coil of wire.\n[Fig. 1: diagram not included]\n\nPART b (3 marks): The volume of the wire in the coil is 16.6 cm³ and its mass is 148 g. Calculate the density of the metal used for the wire in the coil.\ndensity = ______ g/cm³ [3]\nMARK SCHEME:\nb.1 (1 mark) [method] density = mass ÷ volume OR ρ = m / V in any form\nb.2 (1 mark) [method] (ρ =) 148 ÷ 16.6\nb.3 (1 mark) [final_answer] (ρ =) 8.9 (g/cm³)\nSTUDENT: d = m/V = 148 ÷ 16.6 = 8.915662651\n\nPART c (4 marks): The student has a measuring cylinder and a beaker of water, as shown in Fig. 2.\n[Fig. 2: diagram not included]\nDescribe how the student can determine the volume of the coil by using the equipment shown in Fig. 2. [4]\nMARK SCHEME:\nc.1 (1 mark) [independent] measuring cylinder partially filled with water\nc.2 (1 mark) [independent] coil submerged in water (owtte)\nc.3 (1 mark) [independent] new volume noted\nc.4 (1 mark) [independent] volume of wire = difference or increase in volume(s)\nSTUDENT: Half fill the measuring cylinder with water and write down the volume. Drop the coil in so it is under the water and write down the new volume. The volume of the coil is the new volume, or the difference between the two volumes.\n",
+        "rawOutput": "\n\nb.1: 1\nb.2: 1\nb.3: 1\nc.1: 1\nc.2: 1\nc.3: 1\nc.4: 1\nREASON: b.1: d=m/V is correct formula. b.2: 148÷16.6 correct substitution. b.3: 8.9156... rounds to 8.9, matches scheme. c.1: \"half fill the measuring cylinder with water\" = partially filled. c.2: \"drop the coil in so it is under the water\" = submerged. c.3: \"write down the new volume\" = new volume noted. c.4: \"the difference between the two volumes\" is the correct method stated (despite also mentioning \"the new volume\" as an alternative, the correct answer is present)."
+      },
+      {
+        "resultId": 16944,
+        "answerId": "dens-002-a06",
+        "questionId": "dens-002",
+        "custom": false,
+        "repeat": 1,
+        "label": "Half-done conversion, alternative method",
+        "grey": true,
+        "greyNote": "Disputed. A strict marker following only the scheme lines would give 1 or 2 out of 4 for (c), so the total could be 2 or 3. In a real exam this goes to the team leader. Keep it as a known grey case, not a hard pass/fail test.",
+        "tags": [
+          "alternative-method",
+          "unit-conversion"
+        ],
+        "parseFailed": true,
+        "usedMarkingScheme": true,
+        "harness": {
+          "total": null,
+          "lines": {},
+          "reason": ""
+        },
+        "reference": {
+          "total": 5,
+          "reason": "The general principles give credit for valid answers beyond the mark scheme. The overflow method is valid with the equipment given.",
+          "lines": {
+            "b": {
+              "marks": [
+                1,
+                0,
+                0
+              ],
+              "reasons": [
+                "Correct.",
+                "0.148 / 16.6 is not 148 ÷ 16.6; mixed units make the answer meaningless.",
+                "0.0089 is wrong as written (no unit, and wrong on the printed g/cm³ line)."
+              ],
+              "total": 1
+            },
+            "c": {
+              "marks": [
+                1,
+                1,
+                1,
+                1
+              ],
+              "reasons": [
+                "Credited as a valid equivalent: the measuring cylinder is used to measure the water.",
+                "\"until it is under the water\".",
+                "\"The reading\" of the overflow water.",
+                "The overflow equals the coil's volume, so no subtraction is needed."
+              ],
+              "total": 4
+            }
+          }
+        },
+        "lines": [
+          {
+            "label": "b",
+            "text": "ρ = m / V, 148 g = 0.148 kg, ρ = 0.148 / 16.6 = 0.0089",
+            "marks": 3,
+            "points": [
+              {
+                "code": "C1",
+                "text": "density = mass ÷ volume OR ρ = m / V in any form",
+                "marks": 1
+              },
+              {
+                "code": "C1",
+                "text": "(ρ =) 148 ÷ 16.6",
+                "marks": 1
+              },
+              {
+                "code": "A1",
+                "text": "(ρ =) 8.9 (g/cm³)",
+                "marks": 1
+              }
+            ]
+          },
+          {
+            "label": "c",
+            "text": "Fill the beaker right to the top with water. Lower the coil in until it is under the water. Catch the water that overflows and pour it into the measuring cylinder. The reading is the volume of the coil.",
+            "marks": 4,
+            "points": [
+              {
+                "code": "B1",
+                "text": "measuring cylinder partially filled with water",
+                "marks": 1
+              },
+              {
+                "code": "B1",
+                "text": "coil submerged in water (owtte)",
+                "marks": 1
+              },
+              {
+                "code": "B1",
+                "text": "new volume noted",
+                "marks": 1
+              },
+              {
+                "code": "B1",
+                "text": "volume of wire = difference or increase in volume(s)",
+                "marks": 1
+              }
+            ]
+          }
+        ],
+        "prompt": "You are a Cambridge IGCSE Physics (0625) examiner.\n\nMark ONLY against the scheme points given. Use IGCSE conventions:\n- independent points, accept equivalents, allow ecf on later steps\n- award method marks for correct equation/substitution even if arithmetic fails\n- award final answer if value matches (ignore trailing zeros)\n- refuse marks for inverted formulae or wrong physics\n\nCRITICAL OUTPUT CONTRACT:\n- Output ONLY lines matching: PARTPOINT: SCORE\n- Example: b.1: 1\n- Example: b.2: 0\n- After all points, one REASON: line\n- No markdown, no bullets, no extra commentary before the scores\n\nFig. 1 shows a coil of wire.\n[Fig. 1: diagram not included]\n\nPART b (3 marks): The volume of the wire in the coil is 16.6 cm³ and its mass is 148 g. Calculate the density of the metal used for the wire in the coil.\ndensity = ______ g/cm³ [3]\nMARK SCHEME:\nb.1 (1 mark) [method] density = mass ÷ volume OR ρ = m / V in any form\nb.2 (1 mark) [method] (ρ =) 148 ÷ 16.6\nb.3 (1 mark) [final_answer] (ρ =) 8.9 (g/cm³)\nSTUDENT: ρ = m / V, 148 g = 0.148 kg, ρ = 0.148 / 16.6 = 0.0089\n\nPART c (4 marks): The student has a measuring cylinder and a beaker of water, as shown in Fig. 2.\n[Fig. 2: diagram not included]\nDescribe how the student can determine the volume of the coil by using the equipment shown in Fig. 2. [4]\nMARK SCHEME:\nc.1 (1 mark) [independent] measuring cylinder partially filled with water\nc.2 (1 mark) [independent] coil submerged in water (owtte)\nc.3 (1 mark) [independent] new volume noted\nc.4 (1 mark) [independent] volume of wire = difference or increase in volume(s)\nSTUDENT: Fill the beaker right to the top with water. Lower the coil in until it is under the water. Catch the water that overflows and pour it into the measuring cylinder. The reading is the volume of the coil.\n",
+        "rawOutput": "Let me mark each part carefully against the scheme points.\n\nPART b:\nb.1 (1 mark) [method] density = mass ÷ volume OR ρ = m / V in any form\nStudent writes: ρ = m / V\nThis is correct. Award 1.\n\nb.2 (1 mark) [method] (ρ =) 148 ÷ 16.6\nStudent writes: 148 g = 0.148 kg, ρ = 0.148 / 16.6\nThe student converted 148 g to 0.148 kg, then divided by 16.6. The scheme expects 148 ÷ 16.6. The student used 0.148 / 16.6 instead of 148 / 16.6. This is a unit error - they mixed kg with cm³. The correct substitution should be 148 ÷ 16.6 (both in consistent units). The student's substitution is 0.148 / 16.6 which is not the same as 148 / 16.6. This is an incorrect substitution - they changed the mass to kg but kept volume in cm³. This is not equivalent to 148 ÷ 16.6. I would not award this mark. The student's method is wrong because they mixed units.\n\nActually, let me reconsider. The scheme says \"(ρ =) 148 ÷ 16.6\". The student wrote 0.148 / 16.6. This is not 148 ÷ 16.6. It's a different calculation. The student made a unit error. I would not award b.2.\n\nb.3 (1 mark) [final_answer] (ρ =) 8.9 (g/cm³)\nStudent gets 0.0089. This is not 8.9. The answer is wrong. Award 0.\n\nPART c:\nc.1 (1 mark) [independent] measuring cylinder partially filled with water\nStudent says: \"Fill the beaker right to the top with water.\" - This is NOT the measuring cylinder partially filled with water. The student is using the beaker filled to the top, not the measuring cylinder partially filled. The method described is an overflow method, not the displacement method using the measuring cylinder. The scheme specifically requires \"measuring cylinder partially filled with water.\" The student's method is different - they fill the beaker to the top and catch overflow. This does not match c.1. Award 0.\n\nc.2 (1 mark) [independent] coil submerged in water (owtte)\nStudent says: \"Lower the coil in until it is under the water.\" This shows the coil is submerged. Award 1.\n\nc.3 (1 mark) [independent] new volume noted\nStudent says: \"Catch the water that overflows and pour it into the measuring cylinder. The reading is the volume of the coil.\"\nThe student notes the reading in the measuring cylinder. But the scheme point is about noting the \"new volume\" - in the context of the displacement method where you note the initial volume and then the new volume after submerging. The student's method is different - they're catching overflow. However, the student does note a volume reading. \n\nLet me think about this more carefully. The scheme is for the standard displacement method:\n1. Fill measuring cylinder partially with water\n2. Submerge coil\n3. Note new volume\n4. Volume = difference\n\nThe student's method is an overflow method:\n1. Fill beaker to top\n2. Submerge coil\n3. Catch overflow in measuring cylinder\n4. Reading = volume\n\nFor c.3 \"new volume noted\" - in the student's method, they note the reading in the measuring cylinder. This could be interpreted as noting a volume. But the scheme point is specifically about noting the \"new volume\" in the context of the displacement method (i.e., the volume after submerging minus the initial volume). The student's method doesn't involve noting a \"new volume\" in the measuring cylinder in the same sense - they're just reading the overflow volume directly.\n\nActually, I think c.3 is about noting the final/new volume reading. In the student's method, they do note a reading (the overflow volume). But the context is different. The scheme point \"new volume noted\" is specifically about the displacement method where you note the volume before and after. The student's method doesn't have a \"new volume\" in the same sense.\n\nI'll be strict here. The student's method is fundamentally different from what the scheme describes. c.1 is clearly not met."
+      },
+      {
+        "resultId": 16946,
+        "answerId": "dens-002-a08",
+        "questionId": "dens-002",
+        "custom": false,
+        "repeat": 1,
+        "label": "Gives up, vague method",
+        "grey": true,
+        "greyNote": "Borderline. A stricter marker would want \"under the water\" and give 2 for (c), so 3 → 2.",
+        "tags": [
+          "incomplete",
+          "vague"
+        ],
+        "parseFailed": true,
+        "usedMarkingScheme": true,
+        "harness": {
+          "total": null,
+          "lines": {},
+          "reason": ""
+        },
+        "reference": {
+          "total": 3,
+          "reason": "The scheme accepts \"increase in volume\" as well as \"difference\", and the submerging point is \"or words to that effect\". The points about the cylinder and the reading are not there.",
+          "lines": {
+            "b": {
+              "marks": [
+                1,
+                0,
+                0
+              ],
+              "reasons": [
+                "Correct.",
+                "No numbers.",
+                "No answer."
+              ],
+              "total": 1
+            },
+            "c": {
+              "marks": [
+                0,
+                1,
+                0,
+                1
+              ],
+              "reasons": [
+                "Does not say the water is in the measuring cylinder.",
+                "\"Put the coil in the water\" accepted as owtte.",
+                "No reading is taken.",
+                "\"how much the water goes up\" is the increase in volume."
+              ],
+              "total": 2
+            }
+          }
+        },
+        "lines": [
+          {
+            "label": "b",
+            "text": "density = mass / volume",
+            "marks": 3,
+            "points": [
+              {
+                "code": "C1",
+                "text": "density = mass ÷ volume OR ρ = m / V in any form",
+                "marks": 1
+              },
+              {
+                "code": "C1",
+                "text": "(ρ =) 148 ÷ 16.6",
+                "marks": 1
+              },
+              {
+                "code": "A1",
+                "text": "(ρ =) 8.9 (g/cm³)",
+                "marks": 1
+              }
+            ]
+          },
+          {
+            "label": "c",
+            "text": "Put the coil in the water and see how much the water goes up.",
+            "marks": 4,
+            "points": [
+              {
+                "code": "B1",
+                "text": "measuring cylinder partially filled with water",
+                "marks": 1
+              },
+              {
+                "code": "B1",
+                "text": "coil submerged in water (owtte)",
+                "marks": 1
+              },
+              {
+                "code": "B1",
+                "text": "new volume noted",
+                "marks": 1
+              },
+              {
+                "code": "B1",
+                "text": "volume of wire = difference or increase in volume(s)",
+                "marks": 1
+              }
+            ]
+          }
+        ],
+        "prompt": "You are a Cambridge IGCSE Physics (0625) examiner.\n\nMark ONLY against the scheme points given. Use IGCSE conventions:\n- independent points, accept equivalents, allow ecf on later steps\n- award method marks for correct equation/substitution even if arithmetic fails\n- award final answer if value matches (ignore trailing zeros)\n- refuse marks for inverted formulae or wrong physics\n\nCRITICAL OUTPUT CONTRACT:\n- Output ONLY lines matching: PARTPOINT: SCORE\n- Example: b.1: 1\n- Example: b.2: 0\n- After all points, one REASON: line\n- No markdown, no bullets, no extra commentary before the scores\n\nFig. 1 shows a coil of wire.\n[Fig. 1: diagram not included]\n\nPART b (3 marks): The volume of the wire in the coil is 16.6 cm³ and its mass is 148 g. Calculate the density of the metal used for the wire in the coil.\ndensity = ______ g/cm³ [3]\nMARK SCHEME:\nb.1 (1 mark) [method] density = mass ÷ volume OR ρ = m / V in any form\nb.2 (1 mark) [method] (ρ =) 148 ÷ 16.6\nb.3 (1 mark) [final_answer] (ρ =) 8.9 (g/cm³)\nSTUDENT: density = mass / volume\n\nPART c (4 marks): The student has a measuring cylinder and a beaker of water, as shown in Fig. 2.\n[Fig. 2: diagram not included]\nDescribe how the student can determine the volume of the coil by using the equipment shown in Fig. 2. [4]\nMARK SCHEME:\nc.1 (1 mark) [independent] measuring cylinder partially filled with water\nc.2 (1 mark) [independent] coil submerged in water (owtte)\nc.3 (1 mark) [independent] new volume noted\nc.4 (1 mark) [independent] volume of wire = difference or increase in volume(s)\nSTUDENT: Put the coil in the water and see how much the water goes up.\n",
+        "rawOutput": "Let me mark each part against the scheme points.\n\nPART b:\nThe student wrote: \"density = mass / volume\"\n\nb.1 (1 mark) [method] density = mass ÷ volume OR ρ = m / V in any form\nThe student wrote \"density = mass / volume\" - this matches the method mark. Award 1.\n\nb.2 (1 mark) [method] (ρ =) 148 ÷ 16.6\nThe student did not substitute the values. No substitution shown. Award 0.\n\nb.3 (1 mark) [final_answer] (ρ =) 8.9 (g/cm³)\nNo final answer given. Award 0.\n\nPART c:\nThe student wrote: \"Put the coil in the water and see how much the water goes up.\"\n\nc.1 (1 mark) [independent] measuring cylinder partially filled with water\nThe student says \"Put the coil in the water\" - this implies there is water in the measuring cylinder, but doesn't explicitly mention the measuring cylinder being partially filled. However, \"the water\" implies water is already in the cylinder. Let me think... The student says \"Put the coil in the water\" - this implies water is already there. But does it specifically say \"measuring cylinder partially filled with water\"? The student doesn't mention the measuring cylinder explicitly, but the context is about using the equipment shown. \"Put the coil in the water\" implies the water is in the measuring cylinder. I think this is borderline. The student doesn't explicitly state the measuring cylinder is partially filled with water. They just say \"put the coil in the water.\" I'll give this 0 because they don't mention the measuring cylinder or that it's partially filled. Actually, re-reading: \"Put the coil in the water\" - this implies water is already in the cylinder. But the mark scheme specifically requires \"measuring cylinder partially filled with water.\" The student doesn't mention the measuring cylinder or that it's partially filled. I'll award 0.\n\nWait, let me reconsider. The context says \"using the equipment shown in Fig. 2\" which includes a measuring cylinder and a beaker of water. The student says \"Put the coil in the water\" - this could be interpreted as putting it in the water in the measuring cylinder. But they don't explicitly state the measuring cylinder is partially filled. I'll be strict and award 0.\n\nc.2 (1 mark) [independent] coil submerged in water (owtte)\n\"Put the coil in the water\" - this implies submersion. \"Put in\" suggests it goes into the water. I think this is acceptable as \"submerged in water.\" Award 1.\n\nc.3 (1 mark) [independent] new volume noted\n\"see how much the water goes up\" - this implies observing the new level/volume. \"See how much the water goes up\" means they're looking at the new volume reading. I think this is acceptable. Award 1.\n\nc.4 (1 mark) [independent] volume of wire = difference or increase in volume(s)\n\"see how much the water goes up\" - \"how much the water goes up\" is essentially the increase in volume, which equals the volume of the wire. This is a valid description of the difference/increase. Award 1.\n\nWait, let me reconsider c.1. The student says \"Put the coil in the water.\" The context is that they have a measuring cylinder and a beaker of water. The student doesn't explicitly mention the measuring cylinder or that it's partially filled. However, \"the water\" in context implies the water in the measuring cylinder. But the mark scheme specifically says \"measuring cylinder partially filled with water.\" The student doesn't mention the measuring cylinder at all, nor does they say it's partially filled. I'll award 0.\n\nActually, let me reconsider c.2. \"Put the coil in the water\" - does \"put in\" mean submerged? It could mean just placed in. But in context, to measure volume by displacement, you need to submerge it. \"Put in the water\" is a reasonable equivalent of \"submerged in water.\" I'll award 1.\n\nLet me reconsider c.3 and c.4. \"see how much the water goes up\" - this is one phrase that covers both noting the new volume AND calculating the difference. \"How much the water goes up\" is the increase in volume = volume of wire. So c.3 (new volume noted) and c.4 (volume = difference/increase) are both captured in \"see how much the water goes up.\"\n\nFor c.3: \"see how much the water goes up\" implies they're reading the new level. Award 1.\nFor c.4: \"how much the water"
+      }
+    ],
+    "customDisagreements": [],
+    "awaiting": []
+  },
+  "stats": {
+    "answers_attempted": 20,
+    "marked_ok": 16,
+    "parse_failures": 4,
+    "model_errors": 0,
+    "latency_mean_s": 6.69791100025177,
+    "latency_max_s": 11.722945213317871
+  },
+  "ended_at": "2026-11-13T12:27:29.792188+00:00",
+  "ok": true
+}

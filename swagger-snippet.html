@@ -1,0 +1,40 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Marking Lab API (Swagger)</title>
+  <link rel="icon" type="image/png" href="/swagger/assets/favicon-32x32.png" />
+  <link rel="stylesheet" href="/swagger/assets/swagger-ui.css" />
+  <style>
+    body { margin: 0; background: #fafafa; }
+    .ml-bar { display: flex; gap: 16px; align-items: center; padding: 10px 20px; background: #1d1f23; color: #fff; font: 14px system-ui, sans-serif; }
+    .ml-bar a { color: #9ab8ff; text-decoration: none; }
+    .ml-bar strong { margin-right: auto; }
+  </style>
+</head>
+<body>
+  <div class="ml-bar">
+    <strong>Marking Lab API</strong>
+    <a href="/">← Back to the dashboard</a>
+    <a href="/api/openapi.json">openapi.json</a>
+  </div>
+  <div id="swagger-ui"></div>
+  <script src="/swagger/assets/swagger-ui-bundle.js"></script>
+  <script src="/swagger/assets/swagger-ui-standalone-preset.js"></script>
+  <script>
+    window.ui = SwaggerUIBundle({
+      url: "/api/openapi.json",
+      dom_id: "#swagger-ui",
+      deepLinking: true,
+      persistAuthorization: true,
+      displayRequestDuration: true,
+      docExpansion: "list",
+      defaultModelsExpandDepth: 0,
+      tryItOutEnabled: false,
+      presets: [SwaggerUIBundle.presets.apis, SwaggerUIStandalonePreset],
+      layout: "BaseLayout"
+    });
+  </script>
+</body>
+</html>

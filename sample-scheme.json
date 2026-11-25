@@ -1,0 +1,32 @@
+﻿{
+    "datasetVersion":  1,
+    "scheme":  {
+                   "markedMarks":  3,
+                   "lines":  [
+                                 {
+                                     "label":  "b",
+                                     "marks":  3,
+                                     "points":  [
+                                                    {
+                                                        "code":  "C1",
+                                                        "type":  "method",
+                                                        "marks":  1,
+                                                        "text":  "(density =) mass Ã· volume"
+                                                    },
+                                                    {
+                                                        "code":  "C1",
+                                                        "type":  "method",
+                                                        "marks":  1,
+                                                        "text":  "(density =) 98.4 Ã· 41.0"
+                                                    },
+                                                    {
+                                                        "code":  "A1",
+                                                        "type":  "final_answer",
+                                                        "marks":  1,
+                                                        "text":  "2.4(0) (g/cmÂ³)"
+                                                    }
+                                                ]
+                                 }
+                             ]
+               }
+}

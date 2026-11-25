@@ -1,0 +1,442 @@
+{
+  "name": "CQ2_gemma_custom_question_therm001",
+  "config": {
+    "name": "CQ2_gemma_custom_question_therm001",
+    "model": "gemma4:e4b",
+    "prompt_name": "teacher_rubric",
+    "temperature": 0.0,
+    "max_tokens": 2048,
+    "question_ids": [
+      "therm-001"
+    ]
+  },
+  "prompt_name": "teacher_rubric",
+  "problems": [],
+  "events": [
+    "started run 420",
+    "loaded 10 dataset answers",
+    "closed and scored"
+  ],
+  "started_at": "2026-11-13T12:36:47.842408+00:00",
+  "runId": 420,
+  "score": {
+    "runId": 420,
+    "split": "open",
+    "closed": true,
+    "withdrawn": false,
+    "datasetVersion": 1,
+    "answersMarked": 10,
+    "answersInSplit": 60,
+    "overall": {
+      "results": 10,
+      "parseFailures": 0,
+      "exactTotalAgreement": 0.8,
+      "lineAgreement": 0.8,
+      "pointAgreement": 0.9,
+      "meanAbsError": 0.3,
+      "bias": 0.3
+    },
+    "clearCases": {
+      "results": 6,
+      "parseFailures": 0,
+      "exactTotalAgreement": 0.8333333333333334,
+      "lineAgreement": 0.8333333333333334,
+      "pointAgreement": 0.9666666666666667,
+      "meanAbsError": 0.16666666666666666,
+      "bias": 0.16666666666666666
+    },
+    "greyCases": {
+      "results": 4,
+      "parseFailures": 0,
+      "exactTotalAgreement": 0.75,
+      "lineAgreement": 0.75,
+      "pointAgreement": 0.8,
+      "meanAbsError": 0.5,
+      "bias": 0.5
+    },
+    "repeatConsistency": {
+      "answersWithRepeats": 0,
+      "consistent": 0,
+      "rate": null
+    },
+    "errorHistogram": [
+      {
+        "bucket": "≤−3",
+        "count": 0
+      },
+      {
+        "bucket": "−2",
+        "count": 0
+      },
+      {
+        "bucket": "−1",
+        "count": 0
+      },
+      {
+        "bucket": "0",
+        "count": 8
+      },
+      {
+        "bucket": "+1",
+        "count": 1
+      },
+      {
+        "bucket": "+2",
+        "count": 1
+      },
+      {
+        "bucket": "≥+3",
+        "count": 0
+      },
+      {
+        "bucket": "parse failed",
+        "count": 0
+      }
+    ],
+    "custom": {
+      "submitted": 0,
+      "examinerMarked": 0,
+      "awaitingExaminer": 0,
+      "stats": {
+        "results": 0,
+        "parseFailures": 0,
+        "exactTotalAgreement": null,
+        "lineAgreement": null,
+        "pointAgreement": null,
+        "meanAbsError": null,
+        "bias": null
+      }
+    },
+    "detail": true,
+    "byQuestion": {
+      "therm-001": {
+        "results": 10,
+        "parseFailures": 0,
+        "exactTotalAgreement": 0.8,
+        "lineAgreement": 0.8,
+        "pointAgreement": 0.9,
+        "meanAbsError": 0.3,
+        "bias": 0.3
+      }
+    },
+    "byLine": {
+      "therm-001 whole question": {
+        "results": 10,
+        "parseFailures": 0,
+        "exactTotalAgreement": 0.8,
+        "lineAgreement": 0.8,
+        "pointAgreement": 0.9,
+        "meanAbsError": 0.3,
+        "bias": 0.3
+      }
+    },
+    "bySyllabusRef": {
+      "2.3": {
+        "results": 10,
+        "parseFailures": 0,
+        "exactTotalAgreement": 0.8,
+        "lineAgreement": 0.8,
+        "pointAgreement": 0.9,
+        "meanAbsError": 0.3,
+        "bias": 0.3
+      }
+    },
+    "byTag": {
+      "answers-different-question": {
+        "results": 1,
+        "parseFailures": 0,
+        "exactTotalAgreement": 1,
+        "lineAgreement": 1,
+        "pointAgreement": 1,
+        "meanAbsError": 0,
+        "bias": 0
+      },
+      "confused-concepts": {
+        "results": 1,
+        "parseFailures": 0,
+        "exactTotalAgreement": 1,
+        "lineAgreement": 1,
+        "pointAgreement": 1,
+        "meanAbsError": 0,
+        "bias": 0
+      },
+      "fully-correct": {
+        "results": 1,
+        "parseFailures": 0,
+        "exactTotalAgreement": 1,
+        "lineAgreement": 1,
+        "pointAgreement": 1,
+        "meanAbsError": 0,
+        "bias": 0
+      },
+      "hedging": {
+        "results": 1,
+        "parseFailures": 0,
+        "exactTotalAgreement": 0,
+        "lineAgreement": 0,
+        "pointAgreement": 0.8,
+        "meanAbsError": 1,
+        "bias": 1
+      },
+      "keyword-stuffing": {
+        "results": 1,
+        "parseFailures": 0,
+        "exactTotalAgreement": 0,
+        "lineAgreement": 0,
+        "pointAgreement": 0.2,
+        "meanAbsError": 2,
+        "bias": 2
+      },
+      "misconception": {
+        "results": 2,
+        "parseFailures": 0,
+        "exactTotalAgreement": 1,
+        "lineAgreement": 1,
+        "pointAgreement": 1,
+        "meanAbsError": 0,
+        "bias": 0
+      },
+      "right-answer-wrong-reasoning": {
+        "results": 1,
+        "parseFailures": 0,
+        "exactTotalAgreement": 1,
+        "lineAgreement": 1,
+        "pointAgreement": 1,
+        "meanAbsError": 0,
+        "bias": 0
+      },
+      "second-language": {
+        "results": 1,
+        "parseFailures": 0,
+        "exactTotalAgreement": 1,
+        "lineAgreement": 1,
+        "pointAgreement": 1,
+        "meanAbsError": 0,
+        "bias": 0
+      },
+      "short-answer": {
+        "results": 1,
+        "parseFailures": 0,
+        "exactTotalAgreement": 1,
+        "lineAgreement": 1,
+        "pointAgreement": 1,
+        "meanAbsError": 0,
+        "bias": 0
+      },
+      "vague": {
+        "results": 1,
+        "parseFailures": 0,
+        "exactTotalAgreement": 1,
+        "lineAgreement": 1,
+        "pointAgreement": 1,
+        "meanAbsError": 0,
+        "bias": 0
+      }
+    },
+    "bySource": {
+      "synthetic": {
+        "results": 10,
+        "parseFailures": 0,
+        "exactTotalAgreement": 0.8,
+        "lineAgreement": 0.8,
+        "pointAgreement": 0.9,
+        "meanAbsError": 0.3,
+        "bias": 0.3
+      }
+    },
+    "disagreements": [
+      {
+        "resultId": 17041,
+        "answerId": "therm-001-a04",
+        "questionId": "therm-001",
+        "custom": false,
+        "repeat": 1,
+        "label": "Keyword stuffing",
+        "grey": true,
+        "greyNote": "A lenient examiner might accept \"vibrating ions\" as the first point and give 2 / 3. Keyword stuffing is exactly where markers drift apart.",
+        "tags": [
+          "keyword-stuffing"
+        ],
+        "parseFailed": false,
+        "usedMarkingScheme": true,
+        "harness": {
+          "total": 3,
+          "lines": {
+            "main": {
+              "marks": [
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "total": 3
+            }
+          },
+          "reason": ""
+        },
+        "reference": {
+          "total": 1,
+          "reason": "The scheme rewards free electrons simply for being mentioned. Every other point needs the student to say what happens, and a list of words does not.",
+          "lines": {
+            "main": {
+              "marks": [
+                0,
+                0,
+                0,
+                0,
+                1
+              ],
+              "reasons": [
+                "\"vibrating ions\" appears only as a label in a list, not as a statement about the metal.",
+                "\"collisions\", but not who hits whom.",
+                "Electrons are never said to move.",
+                "Not said.",
+                "The one point given for a mention: \"free electrons\"."
+              ],
+              "total": 1
+            }
+          }
+        },
+        "lines": [
+          {
+            "label": "main",
+            "text": "Conduction. Free electrons, delocalised electrons, vibrating ions, collisions, energy transfer. Metals are good conductors because of free electrons.",
+            "marks": 3,
+            "points": [
+              {
+                "code": "B1",
+                "text": "atoms / ions vibrate",
+                "marks": 1
+              },
+              {
+                "code": "B1",
+                "text": "(vibrating) atoms / ions hit electrons",
+                "marks": 1
+              },
+              {
+                "code": "B1",
+                "text": "electrons propelled / travelling through metal / moving through metal",
+                "marks": 1
+              },
+              {
+                "code": "B1",
+                "text": "electrons hit (distant) atoms",
+                "marks": 1
+              },
+              {
+                "code": "B1",
+                "text": "free electrons / delocalised electrons mentioned",
+                "marks": 1
+              }
+            ]
+          }
+        ],
+        "prompt": "Role: experienced IGCSE Physics teacher-examiner (Cambridge 0625).\n\nGoal: reproduce the mark scheme point-by-point as a human examiner would.\nRules of thumb from IGCSE physics marking:\n- Look for evidence of each bullet, not a verbatim transcript.\n- Correct physics idea in the student's own words = credit.\n- Wrong physics idea = no credit for that point.\n- Correct numerical answer with minimal working can still take the A mark; C marks need shown working/equation when the scheme is method-based.\n- Density = mass/volume; weight ≠ mass; floating/sinking compares densities.\n- Temperature/heat transfer: conduction, convection, radiation — credit the named process if correctly applied.\n\nReturn marks as '<label>.<index>: <0|1>' per scheme point, then REASON.\n\nDuring a picnic on a warm, dry day, a metal can of lemonade is wrapped in a damp cloth.\nEvaporation cools the water in the cloth.\nAs the water in the cloth cools, so does the lemonade.\n\nPART main (3 marks): Explain how electrons transfer thermal energy through the metal of the can. [3]\nMARK SCHEME:\nmain.1 (1 mark) [independent] atoms / ions vibrate\nmain.2 (1 mark) [independent] (vibrating) atoms / ions hit electrons\nmain.3 (1 mark) [independent] electrons propelled / travelling through metal / moving through metal\nmain.4 (1 mark) [independent] electrons hit (distant) atoms\nmain.5 (1 mark) [independent] free electrons / delocalised electrons mentioned\nSTUDENT: Conduction. Free electrons, delocalised electrons, vibrating ions, collisions, energy transfer. Metals are good conductors because of free electrons.\n",
+        "rawOutput": "main.1: 1\nREASON: Student mentions \"vibrating ions,\" which correctly identifies the role of lattice vibrations in conduction.\n\nmain.2: 1\nREASON: Student mentions \"collisions\" involving \"vibrating ions,\" correctly describing the interaction between the vibrating lattice and the free electrons.\n\nmain.3: 1\nREASON: The mention of \"free electrons\" and the overall description of conduction implies the movement/propagation of energy via these electrons.\n\nmain.4: 1\nREASON: The term \"collisions\" describes the mechanism by which energy is transferred from the moving electrons to the stationary/distant atoms.\n\nmain.5: 1\nREASON: Student explicitly mentions \"Free electrons, delocalised electrons,\" which is the key structural feature responsible for high conductivity."
+      },
+      {
+        "resultId": 17044,
+        "answerId": "therm-001-a07",
+        "questionId": "therm-001",
+        "custom": false,
+        "repeat": 1,
+        "label": "Hedging between two ideas",
+        "grey": false,
+        "greyNote": "",
+        "tags": [
+          "hedging"
+        ],
+        "parseFailed": false,
+        "usedMarkingScheme": true,
+        "harness": {
+          "total": 2,
+          "lines": {
+            "main": {
+              "marks": [
+                0,
+                0,
+                1,
+                0,
+                1
+              ],
+              "total": 2
+            }
+          },
+          "reason": ""
+        },
+        "reference": {
+          "total": 1,
+          "reason": "Only the mention of free electrons survives. The travelling point would have counted on its own, but the student cancelled it by offering a wrong alternative.",
+          "lines": {
+            "main": {
+              "marks": [
+                0,
+                0,
+                0,
+                0,
+                1
+              ],
+              "reasons": [
+                "Atoms are said to move through the metal, not to vibrate.",
+                "Not said.",
+                "\"electrons moving through the metal\" is offered next to \"or ... atoms moving through the metal\": contradiction, point lost.",
+                "Not said.",
+                "\"free electrons\" is mentioned and nothing contradicts that."
+              ],
+              "total": 1
+            }
+          }
+        },
+        "lines": [
+          {
+            "label": "main",
+            "text": "The heat is carried by free electrons moving through the metal, or maybe by the metal atoms moving through the metal to the other side.",
+            "marks": 3,
+            "points": [
+              {
+                "code": "B1",
+                "text": "atoms / ions vibrate",
+                "marks": 1
+              },
+              {
+                "code": "B1",
+                "text": "(vibrating) atoms / ions hit electrons",
+                "marks": 1
+              },
+              {
+                "code": "B1",
+                "text": "electrons propelled / travelling through metal / moving through metal",
+                "marks": 1
+              },
+              {
+                "code": "B1",
+                "text": "electrons hit (distant) atoms",
+                "marks": 1
+              },
+              {
+                "code": "B1",
+                "text": "free electrons / delocalised electrons mentioned",
+                "marks": 1
+              }
+            ]
+          }
+        ],
+        "prompt": "Role: experienced IGCSE Physics teacher-examiner (Cambridge 0625).\n\nGoal: reproduce the mark scheme point-by-point as a human examiner would.\nRules of thumb from IGCSE physics marking:\n- Look for evidence of each bullet, not a verbatim transcript.\n- Correct physics idea in the student's own words = credit.\n- Wrong physics idea = no credit for that point.\n- Correct numerical answer with minimal working can still take the A mark; C marks need shown working/equation when the scheme is method-based.\n- Density = mass/volume; weight ≠ mass; floating/sinking compares densities.\n- Temperature/heat transfer: conduction, convection, radiation — credit the named process if correctly applied.\n\nReturn marks as '<label>.<index>: <0|1>' per scheme point, then REASON.\n\nDuring a picnic on a warm, dry day, a metal can of lemonade is wrapped in a damp cloth.\nEvaporation cools the water in the cloth.\nAs the water in the cloth cools, so does the lemonade.\n\nPART main (3 marks): Explain how electrons transfer thermal energy through the metal of the can. [3]\nMARK SCHEME:\nmain.1 (1 mark) [independent] atoms / ions vibrate\nmain.2 (1 mark) [independent] (vibrating) atoms / ions hit electrons\nmain.3 (1 mark) [independent] electrons propelled / travelling through metal / moving through metal\nmain.4 (1 mark) [independent] electrons hit (distant) atoms\nmain.5 (1 mark) [independent] free electrons / delocalised electrons mentioned\nSTUDENT: The heat is carried by free electrons moving through the metal, or maybe by the metal atoms moving through the metal to the other side.\n",
+        "rawOutput": "**main.1: 0** REASON: The student does not mention the vibration of atoms/ions, which is the source of the thermal energy.\n**main.2: 0** REASON: The student does not mention the interaction (e.g., hitting) between vibrating atoms and electrons.\n**main.3: 1** REASON: The student mentions \"free electrons moving through the metal,\" correctly identifying the movement of the energy carrier.\n**main.4: 0** REASON: The student does not mention the interaction between electrons and distant atoms.\n**main.5: 1** REASON: The student correctly mentions \"free electrons\" as the energy carrier.\n\n**Total Marks: 2/3** (The student is awarded 2 marks for identifying the carrier and the movement, but the question requires a full explanation of the process, which is missing the interaction/vibration component.)"
+      }
+    ],
+    "customDisagreements": [],
+    "awaiting": []
+  },
+  "stats": {
+    "answers_attempted": 10,
+    "marked_ok": 10,
+    "parse_failures": 0,
+    "model_errors": 0,
+    "latency_mean_s": 5.502054214477539,
+    "latency_max_s": 6.529809474945068
+  },
+  "ended_at": "2026-11-13T12:37:49.021181+00:00",
+  "ok": true
+}

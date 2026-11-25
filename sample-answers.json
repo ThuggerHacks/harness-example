@@ -1,0 +1,70 @@
+﻿{
+    "datasetVersion":  1,
+    "split":  "open",
+    "page":  1,
+    "pageSize":  5,
+    "total":  60,
+    "answers":  [
+                    {
+                        "id":  "dens-001-a01",
+                        "questionId":  "dens-001",
+                        "source":  "synthetic",
+                        "split":  "open",
+                        "tags":  [
+                                     "fully-correct"
+                                 ],
+                        "lines":  {
+                                      "b":  "density = mass Ã· volume\n= 98.4 Ã· 41.0\n= 2.4 g/cmÂ³"
+                                  }
+                    },
+                    {
+                        "id":  "dens-001-a02",
+                        "questionId":  "dens-001",
+                        "source":  "synthetic",
+                        "split":  "open",
+                        "tags":  [
+                                     "no-working",
+                                     "value-without-unit"
+                                 ],
+                        "lines":  {
+                                      "b":  "2.4"
+                                  }
+                    },
+                    {
+                        "id":  "dens-001-a03",
+                        "questionId":  "dens-001",
+                        "source":  "synthetic",
+                        "split":  "open",
+                        "tags":  [
+                                     "inverted-formula"
+                                 ],
+                        "lines":  {
+                                      "b":  "density = volume Ã· mass\n= 41.0 Ã· 98.4\n= 0.42 g/cmÂ³"
+                                  }
+                    },
+                    {
+                        "id":  "dens-001-a04",
+                        "questionId":  "dens-001",
+                        "source":  "synthetic",
+                        "split":  "open",
+                        "tags":  [
+                                     "arithmetic-slip"
+                                 ],
+                        "lines":  {
+                                      "b":  "d = m / V\n= 98.4 / 41.0\n= 2.04 g/cmÂ³"
+                                  }
+                    },
+                    {
+                        "id":  "dens-001-a05",
+                        "questionId":  "dens-001",
+                        "source":  "synthetic",
+                        "split":  "open",
+                        "tags":  [
+                                     "wrong-operation"
+                                 ],
+                        "lines":  {
+                                      "b":  "density = mass Ã· volume\n98.4 Ã 41.0 = 4034.4\ndensity = 4034.4 g/cmÂ³"
+                                  }
+                    }
+                ]
+}

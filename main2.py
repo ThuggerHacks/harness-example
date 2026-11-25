@@ -16,8 +16,8 @@ QUESTION = None
 ANSWER = None
 
 CUSTOM_ANSWERS = [
-    {"questionId": "dens-001", "lines": {"b": "density = mass / volume = 50 / 20 = 2.5 g/cm3"}},
-    {"questionId": "dens-002", "lines": {"b": "148 / 16.6 = 8.9", "c": "it sinks because its density is bigger than water"}},
+    # {"questionId": "dens-001", "lines": {"b": "density = mass / volume = 50 / 20 = 2.5 g/cm3"}},
+    # {"questionId": "dens-002", "lines": {"b": "148 / 16.6 = 8.9", "c": "it sinks because its density is bigger than water"}},
 ]
 
 H = {"Authorization": f"Bearer {KEY}"}

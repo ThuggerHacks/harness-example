@@ -1,0 +1,163 @@
+{
+  "name": "CA1_qwen_custom_answers",
+  "config": {
+    "name": "CA1_qwen_custom_answers",
+    "model": "qwen3.8-27b",
+    "prompt_name": "igcse_rules",
+    "temperature": 0.0,
+    "max_tokens": 2048,
+    "custom_only": true,
+    "include_custom": true,
+    "question_ids": [
+      "dens-001",
+      "dens-002"
+    ]
+  },
+  "prompt_name": "igcse_rules",
+  "problems": [],
+  "events": [
+    "started run 421",
+    "appended custom answers",
+    "closed and scored"
+  ],
+  "started_at": "2026-11-13T12:37:49.027260+00:00",
+  "runId": 421,
+  "score": {
+    "runId": 421,
+    "split": "open",
+    "closed": true,
+    "withdrawn": false,
+    "datasetVersion": 1,
+    "answersMarked": 0,
+    "answersInSplit": 60,
+    "overall": {
+      "results": 0,
+      "parseFailures": 0,
+      "exactTotalAgreement": null,
+      "lineAgreement": null,
+      "pointAgreement": null,
+      "meanAbsError": null,
+      "bias": null
+    },
+    "clearCases": {
+      "results": 0,
+      "parseFailures": 0,
+      "exactTotalAgreement": null,
+      "lineAgreement": null,
+      "pointAgreement": null,
+      "meanAbsError": null,
+      "bias": null
+    },
+    "greyCases": {
+      "results": 0,
+      "parseFailures": 0,
+      "exactTotalAgreement": null,
+      "lineAgreement": null,
+      "pointAgreement": null,
+      "meanAbsError": null,
+      "bias": null
+    },
+    "repeatConsistency": {
+      "answersWithRepeats": 0,
+      "consistent": 0,
+      "rate": null
+    },
+    "errorHistogram": [
+      {
+        "bucket": "≤−3",
+        "count": 0
+      },
+      {
+        "bucket": "−2",
+        "count": 0
+      },
+      {
+        "bucket": "−1",
+        "count": 0
+      },
+      {
+        "bucket": "0",
+        "count": 0
+      },
+      {
+        "bucket": "+1",
+        "count": 0
+      },
+      {
+        "bucket": "+2",
+        "count": 0
+      },
+      {
+        "bucket": "≥+3",
+        "count": 0
+      },
+      {
+        "bucket": "parse failed",
+        "count": 0
+      }
+    ],
+    "custom": {
+      "submitted": 3,
+      "examinerMarked": 0,
+      "awaitingExaminer": 3,
+      "stats": {
+        "results": 0,
+        "parseFailures": 0,
+        "exactTotalAgreement": null,
+        "lineAgreement": null,
+        "pointAgreement": null,
+        "meanAbsError": null,
+        "bias": null
+      }
+    },
+    "detail": true,
+    "byQuestion": {},
+    "byLine": {},
+    "bySyllabusRef": {},
+    "byTag": {},
+    "bySource": {},
+    "disagreements": [],
+    "customDisagreements": [],
+    "awaiting": [
+      {
+        "resultId": 17048,
+        "questionId": "dens-002",
+        "repeat": 1,
+        "lines": {
+          "b": "density = mass / volume = 148 / 16.6 = 8.92 g/cm3",
+          "c": "It sinks because the density of the metal is greater than the density of water."
+        },
+        "harnessTotal": 3
+      },
+      {
+        "resultId": 17049,
+        "questionId": "dens-001",
+        "repeat": 1,
+        "lines": {
+          "b": "d = V/m = 41.0/98.4 = 0.417 g/cm3"
+        },
+        "harnessTotal": 0
+      },
+      {
+        "resultId": 17050,
+        "questionId": "dens-002",
+        "repeat": 1,
+        "lines": {
+          "b": "148 / 16.6 = 8.9",
+          "c": "it floats because metal is heavy"
+        },
+        "harnessTotal": 3
+      }
+    ]
+  },
+  "stats": {
+    "answers_attempted": 3,
+    "marked_ok": 3,
+    "parse_failures": 0,
+    "model_errors": 0,
+    "latency_mean_s": 6.1095605691274,
+    "latency_max_s": 9.262266159057617
+  },
+  "ended_at": "2026-11-13T12:38:10.672518+00:00",
+  "ok": true
+}
