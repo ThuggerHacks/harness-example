@@ -1,9 +1,9 @@
 """Marking harness: marks every answer WITH the marking scheme, one call per line,
 routing each question part to a concise, category-specific Cambridge IGCSE Physics
 (0625) examiner prompt:
-- CALC_RULES: parts with C/M/A (method / final_answer) points
-- PRACTICAL_RULES: B-only experimental-method / apparatus-procedure parts
-- EXPLANATION_RULES: B-only conceptual / physics-explanation parts
+- CALC_RULES: calculation parts (C/M/A marks, answer-line units, Calculate/Show that)
+- PRACTICAL_RULES: non-calculation experimental-method / apparatus-procedure parts
+- EXPLANATION_RULES: non-calculation conceptual / physics-explanation parts
 
     pip install requests
     copy .env.example .env      (then fill in the keys)
@@ -47,10 +47,13 @@ part against the mark scheme, point by point.
 
 How to mark:
 1. Judge every marking point on its own: 0 up to its value. Ignore any part cap
-   (applied later). Lines labelled "earlier part" are context only; do not mark.
+   (applied later). Lines labelled "earlier part" or "earlier question context"
+   are context only; do not mark them.
 2. Equivalents & notation: accept standard symbols, equivalent wording, and any
    correct rearrangement of an equation. Inside a point, "OR" / "/" means either
-   suffices; "AND" means all joined elements must be present.
+   suffices; "AND" means all joined elements must be present. When a scheme point
+   writes "× 10ⁿ" (power-of-ten placeholder), correct significant figures with a
+   power-of-ten slip still earn that method point.
 3. Code letters in the scheme:
    - C (compensation) marks:
      * If the final answer is numerically correct (and this is NOT a "show that"
@@ -62,6 +65,10 @@ How to mark:
        substitution ALSO implies the formula was used and earns the preceding
        C-mark formula point (unless an explicitly wrong/inverted formula was
        written).
+   - "Show that..." parts: the target value is given in the question; merely
+     repeating the given target earns 0. The student must show the working/
+     substitution (and the unrounded/more-exact value where expected); C/M marks
+     are NOT awarded automatically from the final number alone.
    - M (method) marks: must be shown in the working (not awarded from answer alone).
    - A (accuracy) marks: the final value must agree with the scheme.
      * An unrounded value or extra significant figures that round to the scheme
@@ -99,12 +106,15 @@ experimental-method part against the mark scheme, point by point.
 How to mark:
 1. Judge every marking point on its own: 0 up to its value. Judge every point
    even when the part's maximum is reached (the cap is applied later). Lines
-   labelled "earlier part" are context only; do not mark them.
+   labelled "earlier part" or "earlier question context" are context only; do
+   not mark them.
 2. Equivalents, "AND"/"OR", and alternative valid experimental methods:
    - Accept equivalent wording ("owtte" = or words to that effect). Spelling
      does not matter when meaning is clear.
    - Inside a scheme point, "OR" / "/" means either suffices; "AND" means ALL
-     joined elements must be present.
+     joined elements must be present. Note that "[alternative: ...]" in the
+     scheme marks an equally valid alternative method path (e.g. displacement/
+     overflow can instead of direct cylinder readings).
    - Alternative valid practical methods: if the student describes a complete,
      scientifically valid alternative method using the given apparatus (e.g.
      collecting and measuring displaced overflow fluid rather than subtracting
@@ -144,11 +154,15 @@ explanation part against the mark scheme, point by point.
 How to mark:
 1. Judge every marking point (B mark) independently on its own: 0 up to its
    value, even when the part's maximum is reached (cap applied later). Lines
-   labelled "earlier part" are context only; do not mark them.
-2. Equivalents, "AND"/"OR", and independent B points:
+   labelled "earlier part" or "earlier question context" are context only; do
+   not mark them.
+2. Equivalents, "AND"/"OR", ECF, and independent B points:
    - Accept equivalent physics wording ("ora" = or reverse argument). Inside a
      point, "OR" / "/" means either suffices; "AND" means ALL joined elements
      must be present.
+   - Error carried forward (ECF): if an earlier calculation part produced a
+     wrong value and this explanation draws a physically consistent conclusion
+     from that earlier value, credit ECF where valid.
    - Because B marks are independent, award each B point when its own required
      claim is true and uncontradicted — do NOT withhold an independent B point
      merely because an earlier B point in the sentence (e.g. before "so") was
@@ -206,20 +220,35 @@ _PRACTICAL_SIGNALS = (
     "describe a method",
     "describe how to measure",
     "describe how to determine",
-    "describe how the student can determine",
-    "describe how she can use",
-    "describe how he can use",
+    "describe how the student can",
+    "describe how she can",
+    "describe how he can",
+    "describe how you would",
 )
 
 
-def classify_part(qline: dict, scheme_line: dict) -> str:
-    """Return 'CALC', 'PRACTICAL', or 'EXPLANATION' using general metadata only."""
+def is_calculation_part(qline: dict, scheme_line: dict) -> bool:
+    """Return True for calculation/quantitative parts; False for non-calculation parts."""
     points = scheme_line.get("points", [])
     if any(
         str(p.get("code", "")).startswith(("C", "M", "A"))
         or p.get("type") in ("method", "final_answer")
         for p in points
     ):
+        return True
+    if qline.get("answerLineUnit"):
+        return True
+    qtext = qline.get("text", "").lower()
+    if ("calculate " in qtext or "show that " in qtext) and not any(
+        sig in qtext for sig in _PRACTICAL_SIGNALS
+    ):
+        return True
+    return False
+
+
+def classify_part(qline: dict, scheme_line: dict) -> str:
+    """Return 'CALC', 'PRACTICAL', or 'EXPLANATION' using general metadata only."""
+    if is_calculation_part(qline, scheme_line):
         return "CALC"
     qtext = qline.get("text", "").lower()
     if any(sig in qtext for sig in _PRACTICAL_SIGNALS):
@@ -247,7 +276,8 @@ def build_prompt(q: dict, scheme_line: dict, answer: dict) -> str:
     if q.get("stem"):
         out.append(f"QUESTION INTRO:\n{q['stem']}")
 
-    # Earlier parts the student answered, as context (needed for ecf).
+    # Earlier parts as context: include both student answers (for ECF) and unmarked
+    # earlier parts (which may introduce values/conditions needed by later parts).
     order = [l["label"] for l in q["lines"]]
     for l in q["lines"]:
         if order.index(l["label"]) >= order.index(label):
@@ -255,6 +285,8 @@ def build_prompt(q: dict, scheme_line: dict, answer: dict) -> str:
         if l["label"] in answer["lines"]:
             out.append(f"EARLIER PART {l['label']} (context only): {l['text']}\n"
                        f"STUDENT: {answer['lines'][l['label']]}")
+        elif l.get("text"):
+            out.append(f"EARLIER QUESTION CONTEXT {l['label']} (unmarked, do not mark): {l['text']}")
 
     unit = qline.get("answerLineUnit")
     unit_note = (f"Answer-line unit printed: {unit} (a missing unit costs nothing)"
@@ -321,17 +353,26 @@ def parse_reply(reply: str, label: str, points: list[dict]) -> tuple[list[int], 
     return marks, [""] * n
 
 
-def apply_c_compensation(qline: dict, points: list[dict], marks: list[int], whys: list[str]) -> tuple[list[int], list[str]]:
-    """Apply Cambridge C-mark compensation: if not a 'show that' part and all final_answer
-    points are earned in full, every C mark in the part is awarded automatically."""
+def apply_scheme_postrules(qline: dict, points: list[dict], marks: list[int], whys: list[str]) -> tuple[list[int], list[str]]:
+    """Apply deterministic Cambridge scheme post-rules:
+    1. Enforce explicit '(only if M1 earned)' dependencies.
+    2. Enforce C-mark compensation: if not a 'show that' part and all final_answer
+       points are earned in full, every C mark in the part is awarded automatically.
+    """
+    marks = list(marks)
+    whys = list(whys)
+
+    m1_indices = [i for i, p in enumerate(points) if str(p.get("code", "")).upper() == "M1"]
+    if m1_indices and any(marks[i] == 0 for i in m1_indices):
+        for i, p in enumerate(points):
+            if "only if m1 earned" in str(p.get("text", "")).lower() and marks[i] > 0:
+                marks[i] = 0
+                whys[i] = f"Withheld (only if M1 earned): {whys[i]}".strip()
+
     if "show that" in qline.get("text", "").lower():
         return marks, whys
     final_indices = [i for i, p in enumerate(points) if p.get("type") == "final_answer"]
-    if not final_indices:
-        return marks, whys
-    if all(marks[i] == points[i]["marks"] for i in final_indices):
-        marks = list(marks)
-        whys = list(whys)
+    if final_indices and all(marks[i] == points[i]["marks"] for i in final_indices):
         for i, p in enumerate(points):
             if str(p.get("code", "")).startswith("C") and marks[i] < p["marks"]:
                 marks[i] = p["marks"]
@@ -436,7 +477,7 @@ def mark_line(args, q, scheme_line, answer):
     # Majority vote per point (median_low = majority for 0/1, sensible for 2-mark points).
     marks = [statistics.median_low(s[0][i] for s in samples) for i in range(len(points))]
     best = next((s for s in samples if s[0] == marks), samples[0])
-    marks, whys = apply_c_compensation(qline, points, marks, best[1])
+    marks, whys = apply_scheme_postrules(qline, points, marks, best[1])
     why = "; ".join(f"{point_key(label, i)}={m} {w}".strip() for i, (m, w) in enumerate(zip(marks, whys)))
     total = min(sum(marks), scheme_line["marks"])
     return label, {"marks": marks, "total": total}, prompt, raws, why
@@ -493,7 +534,7 @@ def main():
             "=== ROUTED CALC_RULES ===\n" + CALC_RULES
             + "\n\n=== ROUTED PRACTICAL_RULES ===\n" + PRACTICAL_RULES
             + "\n\n=== ROUTED EXPLANATION_RULES ===\n" + EXPLANATION_RULES
-            + "\n\n<per line: intro, earlier parts, part text, unit note, scheme, student answer>"
+            + "\n\n<per line: intro, earlier parts/context, part text, unit note, scheme, student answer>"
         )
         run = api.call("POST", "/runs", json={
             "harnessName": "harnesses/per-line-routed", "gitCommit": commit, "dirty": dirty,

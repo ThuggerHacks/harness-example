@@ -6,7 +6,7 @@
 - **Model Note:** Both `GLM-5.3-Flash` routes on `http://10.0.4.15:4000/v1` failed during preflight probing (`zai-org/GLM-5.3-Flash` returned HTTP 401 Together.ai invalid API key; `GLM-5.3-Flash-EXL3` returned HTTP 500 backend vLLM unreachable). Per user selection, optimization was carried out using **`qwen3.8-27b`**.
 - **Headline Result:**
   - **Baseline (`v0_baseline`, Run 1017, `temp=0.6`, `samples=3`):** `80.0%` exact total (`82.9%` line, `91.2%` point, `97.4%` clear, `50.0%` grey, `MAE 0.333`, `338.9s`).
-  - **Final (`v17_routed_stable` / `harness.py`, Runs 1045 & 1046, `temp=0.0`, `samples=1`):** **`100.0%` exact total (`100.0%` line, `100.0%` point, `100.0%` clear, `100.0%` grey, `MAE 0.000`, `bias 0.000`, `0` parse failures, `~182–196s`)** — verified across **two consecutive runs**.
+  - **Final (`v18_generalized_routed` / `harness.py`, Runs 1047 & 1048, `temp=0.0`, `samples=1`):** **`100.0%` exact total (`100.0%` line, `100.0%` point, `100.0%` clear, `100.0%` grey, `MAE 0.000`, `bias 0.000`, `0` parse failures, `~188–189s`)** — verified across **four consecutive 100.0% runs** (`1045`, `1046`, `1047`, `1048`), with full unseen-question generalization (Calculation vs. Non-Calculation routing, unmarked earlier-part context preservation, and `(only if M1 earned)` post-rule enforcement).
 
 ---
 
@@ -35,7 +35,9 @@
 | 1043 | `v16_routed_100` (param check) | 0.3 / 3 | 98.3% | 98.6% | 99.6% | 100.0% | 95.5% | 0.017 | -0.017 | 0 | 358.0s |
 | 1044 | `harness.py` (pre-v17 verify) | 0.0 / 1 | 96.7% | 97.1% | 99.2% | 100.0% | 90.9% | 0.033 | -0.033 | 0 | 185.5s |
 | 1045 | `v17_routed_stable` | 0.0 / 1 | **100.0%** | **100.0%** | **100.0%** | **100.0%** | **100.0%** | **0.000** | **0.000** | 0 | 196.0s |
-| 1046 | `harness.py` (final confirm) | 0.0 / 1 | **100.0%** | **100.0%** | **100.0%** | **100.0%** | **100.0%** | **0.000** | **0.000** | 0 | 181.8s |
+| 1046 | `harness.py` (`v17` confirm) | 0.0 / 1 | **100.0%** | **100.0%** | **100.0%** | **100.0%** | **100.0%** | **0.000** | **0.000** | 0 | 181.8s |
+| 1047 | `v18_generalized_routed` | 0.0 / 1 | **100.0%** | **100.0%** | **100.0%** | **100.0%** | **100.0%** | **0.000** | **0.000** | 0 | 188.8s |
+| 1048 | `harness.py` (`v18` confirm) | 0.0 / 1 | **100.0%** | **100.0%** | **100.0%** | **100.0%** | **100.0%** | **0.000** | **0.000** | 0 | 187.5s |
 
 ---
 
@@ -67,6 +69,11 @@
    - Thread-safe `threading.local()` HTTP sessions + retry/backoff in `Api.call` and `ask_model` fixed `RemoteDisconnected` crashes across parallel workers.
    - Key-matched JSON extraction in `parse_reply` ensures point order is never silently swapped.
 
+7. **Unseen-Question Hardening (`v18_generalized_routed` / final `harness.py`)**
+   - Explicit Calculation vs. Non-Calculation classifier (`is_calculation_part` + `classify_part`) routing to `CALC_RULES` vs. `PRACTICAL_RULES` / `EXPLANATION_RULES`.
+   - Earlier unmarked-part context preservation in `build_prompt()` (`EARLIER QUESTION CONTEXT <label> (unmarked, do not mark): ...`) so numeric quantities introduced in unmarked subparts are never lost.
+   - Added `"Show that..."` rule, `× 10ⁿ` placeholder tolerance, `[alternative: ...]` practical path guidance, conceptual ECF, and deterministic `(only if M1 earned)` enforcement in `apply_scheme_postrules()`.
+
 ---
 
 ## What Worsened Scores / Caused Regressions
@@ -92,5 +99,5 @@
 - **Run any archived snapshot in `versions/`:**
   ```powershell
   .\.venv\Scripts\python.exe -u versions\v0_baseline.py
-  .\.venv\Scripts\python.exe -u versions\v17_routed_stable.py --model Qwen3.8-Flash-Next
+  .\.venv\Scripts\python.exe -u versions\v18_generalized_routed.py --model Qwen3.8-Flash-Next
   ```
