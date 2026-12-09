@@ -397,9 +397,9 @@ class Api:
 
     def call(self, method: str, path: str, **kw):
         last_err = None
-        for attempt in range(3):
+        for attempt in range(max(1, config.API_RETRIES)):
             try:
-                r = self._session().request(method, self.base + path, timeout=60, **kw)
+                r = self._session().request(method, self.base + path, timeout=config.API_TIMEOUT, **kw)
                 data = r.json() if r.content else {}
                 if not r.ok:
                     details = "\n  ".join(data.get("details", []) or [])
@@ -425,13 +425,13 @@ def ask_model(url: str, key: str, model: str, system_prompt: str, prompt: str,
     if config.EXTRA_LLM_PARAMS:
         payload.update(config.EXTRA_LLM_PARAMS)
     last_err = None
-    for attempt in range(3):
+    for attempt in range(max(1, config.LLM_RETRIES)):
         try:
             r = requests.post(
                 f"{url.rstrip('/')}/chat/completions",
                 headers={"Authorization": f"Bearer {key}"},
                 json=payload,
-                timeout=600,
+                timeout=config.LLM_TIMEOUT,
             )
             r.raise_for_status()
             msg = r.json()["choices"][0]["message"]
@@ -495,10 +495,16 @@ def mark_answer(args, q, scheme, answer):
         else:
             lines[label] = got
             whys.append(why)
-    result = {"answerId": answer["id"], "repeat": args.repeat,
+    result = {"repeat": args.repeat,
               "prompt": "\n\n#####\n\n".join(prompts)[:100000],
               "rawOutput": "\n\n".join(raws)[:100000],
               "reason": " | ".join(whys)[:4000]}
+    if answer.get("id"):
+        result["answerId"] = answer["id"]
+    else:
+        result["customAnswer"] = {"questionId": answer["questionId"], "lines": answer["lines"]}
+    if getattr(args, "dataset_version", None) is not None:
+        result["datasetVersion"] = args.dataset_version
     if failed or not lines:
         result["parseFailed"] = True
     else:
@@ -510,18 +516,33 @@ def main():
     t0 = time.time()
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")  # Windows consoles default to cp1252
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--question", help="only answers to this question id")
-    ap.add_argument("--limit", type=int, help="only the first N answers (for quick tests)")
+    ap.add_argument("--harness-name", default=config.HARNESS_NAME,
+                    help=f"harness name logged on server (default {config.HARNESS_NAME})")
+    ap.add_argument("--dataset-version", type=int, default=config.DATASET_VERSION,
+                    help="dataset version to pin (default: latest / config.DATASET_VERSION)")
+    ap.add_argument("--split", choices=["open", "hidden"], default=config.SPLIT,
+                    help=f"dataset split (default {config.SPLIT})")
+    ap.add_argument("--question", default=config.QUESTION_ID, help="only answers to this question id")
+    ap.add_argument("--answer", default=config.ANSWER_ID, help="only mark this single answer id")
+    ap.add_argument("--tag", default=config.TAG, help="only answers with this tag")
+    ap.add_argument("--source", choices=["synthetic", "real"], default=config.SOURCE,
+                    help="only answers from this source")
+    ap.add_argument("--limit", type=int, default=config.LIMIT, help="only the first N answers (for quick tests)")
+    ap.add_argument("--page-size", type=int, default=config.PAGE_SIZE,
+                    help=f"answers fetched per page, max 500 (default {config.PAGE_SIZE})")
     ap.add_argument("--samples", type=int, default=config.DEFAULT_SAMPLES,
                     help=f"model calls per line, majority vote (default {config.DEFAULT_SAMPLES})")
     ap.add_argument("--temperature", type=float, default=config.DEFAULT_TEMPERATURE)
     ap.add_argument("--max-tokens", type=int, default=config.DEFAULT_MAX_TOKENS)
     ap.add_argument("--workers", type=int, default=config.DEFAULT_WORKERS, help="answers marked in parallel")
     ap.add_argument("--model", default=config.MODEL, help=f"LLM model id (default {config.MODEL})")
-    ap.add_argument("--repeat", type=int, default=1, help="repeat number sent with results")
-    ap.add_argument("--notes", default="")
-    ap.add_argument("--no-close", action="store_true", help="leave the run open")
-    ap.add_argument("--dry-run", action="store_true", help="mark and print, but start no run and submit nothing")
+    ap.add_argument("--repeat", type=int, default=config.DEFAULT_REPEAT,
+                    help=f"repeat number sent with results (default {config.DEFAULT_REPEAT})")
+    ap.add_argument("--notes", default=config.NOTES)
+    ap.add_argument("--close", action=argparse.BooleanOptionalAction, default=not config.NO_CLOSE,
+                    help="close the run after submitting results (--no-close leaves it open)")
+    ap.add_argument("--dry-run", action=argparse.BooleanOptionalAction, default=config.DRY_RUN,
+                    help="mark and print, but start no run and submit nothing")
     args = ap.parse_args()
 
     args.llm_url, args.llm_key = config.LLM_URL, config.LLM_KEY
@@ -536,27 +557,61 @@ def main():
             + "\n\n=== ROUTED EXPLANATION_RULES ===\n" + EXPLANATION_RULES
             + "\n\n<per line: intro, earlier parts/context, part text, unit note, scheme, student answer>"
         )
-        run = api.call("POST", "/runs", json={
-            "harnessName": "harnesses/per-line-routed", "gitCommit": commit, "dirty": dirty,
-            "model": args.model, "usedMarkingScheme": True,
-            "modelSettings": {"temperature": args.temperature, "samples": args.samples, "max_tokens": args.max_tokens},
+        run_payload = {
+            "harnessName": args.harness_name,
+            "gitCommit": commit,
+            "dirty": dirty,
+            "model": args.model,
+            "usedMarkingScheme": config.USED_MARKING_SCHEME,
+            "split": args.split,
+            "modelSettings": {
+                "temperature": args.temperature,
+                "samples": args.samples,
+                "max_tokens": args.max_tokens,
+                **config.EXTRA_LLM_PARAMS,
+            },
             "promptTemplate": prompt_summary,
             "notes": args.notes,
-        })
+        }
+        if args.dataset_version is not None:
+            run_payload["datasetVersion"] = args.dataset_version
+        if config.RUN_EXTRA:
+            run_payload["extra"] = config.RUN_EXTRA
+        run = api.call("POST", "/runs", json=run_payload)
         run_id = run["runId"]
-        print(f"run {run_id} on dataset v{run['datasetVersion']} (model={args.model})", flush=True)
+        print(
+            f"run {run_id} on dataset v{run['datasetVersion']} "
+            f"(split={args.split}, harness={args.harness_name}, model={args.model})",
+            flush=True,
+        )
 
-    ctx = {"runId": run_id} if run_id else {}
-    answers, page = [], 1
-    while True:
-        params = {**ctx, "page": page, "pageSize": 100}
-        if args.question:
-            params["questionId"] = args.question
-        data = api.call("GET", "/answers", params=params)
-        answers += data["answers"]
-        if len(answers) >= data["total"] or not data["answers"]:
-            break
-        page += 1
+    if run_id:
+        ctx = {"runId": run_id}
+    elif args.dataset_version is not None:
+        ctx = {"version": args.dataset_version}
+    else:
+        ctx = {}
+
+    if args.answer:
+        answers = [api.call("GET", f"/answers/{args.answer}", params=ctx)["answer"]]
+    else:
+        answers, page = [], 1
+        page_size = min(max(1, args.page_size), 500)
+        while True:
+            params = {**ctx, "page": page, "pageSize": page_size}
+            if args.question:
+                params["questionId"] = args.question
+            if args.tag:
+                params["tag"] = args.tag
+            if args.source:
+                params["source"] = args.source
+            data = api.call("GET", "/answers", params=params)
+            answers += data["answers"]
+            if len(answers) >= data["total"] or not data["answers"]:
+                break
+            page += 1
+    for custom in config.CUSTOM_ANSWERS:
+        answers.append({"id": None, "questionId": custom["questionId"], "lines": custom["lines"]})
     if args.limit:
         answers = answers[:args.limit]
 
@@ -568,13 +623,14 @@ def main():
 
     def work(a):
         res = mark_answer(args, questions[a["questionId"]], schemes[a["questionId"]], a)
+        label_id = a.get("id") or f"custom:{a['questionId']}"
         if args.dry_run:
-            return a["id"], res, None
+            return label_id, res, None
         try:
             api.call("POST", f"/runs/{run_id}/results", json=res)
-            return a["id"], res, None
+            return label_id, res, None
         except Exception as e:
-            return a["id"], res, str(e)
+            return label_id, res, str(e)
 
     errors = 0
     with ThreadPoolExecutor(max_workers=args.workers) as pool:
@@ -590,7 +646,7 @@ def main():
     if errors:
         print(f"{errors} result(s) were refused; run {run_id} left open", flush=True)
         return
-    if not args.no_close:
+    if args.close:
         api.call("POST", f"/runs/{run_id}/close")
     s = api.call("GET", f"/runs/{run_id}/score")
     elapsed = time.time() - t0

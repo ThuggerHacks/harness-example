@@ -31,21 +31,35 @@ Why `harness.py` is the recommended file:
    Set `MARKING_SERVER`, `MARKING_KEY`, `LLM_URL`, `LLM_KEY`, and `MODEL` in `.env` (`.env` is git-ignored).
 
 2. **Adjust global defaults in [`config.py`](config.py):**
-   `harness.py` and all archived snapshots in `versions/` import their defaults from `config.py`:
-   - `MODEL` (from `.env`, default `"qwen3.8-27b"`)
-   - `DEFAULT_TEMPERATURE = 0.0`
-   - `DEFAULT_SAMPLES = 1`
-   - `DEFAULT_MAX_TOKENS = 4096`
-   - `DEFAULT_WORKERS = 6`
-   - `EXTRA_LLM_PARAMS = {}`
+   `harness.py` (and the `MODEL` / decoding defaults in `versions/`) import their defaults from `config.py`:
+   - **Run & dataset (`POST /runs`):**
+     - `HARNESS_NAME = "harnesses/per-line-routed"`
+     - `DATASET_VERSION = None` (`None` = latest dataset version; set an integer like `1` or `2` to pin)
+     - `SPLIT = "open"` (`"open"` or `"hidden"`)
+     - `USED_MARKING_SCHEME = True`
+     - `NOTES = ""`
+     - `RUN_EXTRA = {}`
+   - **Answer selection & filtering (`GET /answers`, `GET /answers/{id}`):**
+     - `QUESTION_ID = None`, `ANSWER_ID = None`, `TAG = None`, `SOURCE = None` (`"synthetic"` or `"real"`)
+     - `LIMIT = None`, `PAGE_SIZE = 100`, `CUSTOM_ANSWERS = []`
+   - **Model & decoding:**
+     - `MODEL` (from `.env`, default `"qwen3.8-27b"`)
+     - `DEFAULT_TEMPERATURE = 0.0`, `DEFAULT_SAMPLES = 1`, `DEFAULT_MAX_TOKENS = 4096`, `EXTRA_LLM_PARAMS = {}`
+   - **Execution, retries & lifecycle:**
+     - `DEFAULT_WORKERS = 6`, `DEFAULT_REPEAT = 1`, `NO_CLOSE = False`, `DRY_RUN = False`
+     - `API_TIMEOUT = 60`, `LLM_TIMEOUT = 600`, `API_RETRIES = 3`, `LLM_RETRIES = 3`
 
 3. **Common CLI commands:**
    ```powershell
-   python harness.py                                  # Full split using config.py defaults
-   python harness.py --model Qwen3.8-Flash-Next       # Override model on the command line
-   python harness.py --question dens-002              # Mark one question only
-   python harness.py --dry-run --limit 2              # Preview prompts & marks without submitting
-   python harness.py --samples 3 --temperature 0.3    # Multi-sample majority vote
+   python harness.py                                                   # Full split using config.py defaults
+   python harness.py --model Qwen3.8-Flash-Next                        # Override model
+   python harness.py --dataset-version 1 --split open                  # Pin dataset version and split
+   python harness.py --harness-name harnesses/per-line-routed-v2       # Log under a new harness name
+   python harness.py --question dens-002                               # Mark one question only
+   python harness.py --answer dens-002-a05                             # Mark one specific answer id
+   python harness.py --tag grey --source real                          # Filter by tag/source
+   python harness.py --dry-run --limit 2                               # Preview prompts & marks without submitting
+   python harness.py --samples 3 --temperature 0.3                     # Multi-sample majority vote
    ```
 
 ---
